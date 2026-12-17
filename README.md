@@ -2,6 +2,14 @@
 
 AI 媒体运营技能库（脱敏版）：B站 / 抖音 / 小红书 / 微信视频号 / 微信公众号。
 
+## 近期视频
+
+| 日期 | 视频 | 观看 |
+|---|---|---|
+| 2026-12-16 | 九个领域一块屏，AI 把事做对靠什么？ | [B站](https://www.bilibili.com/video/BV14Fm2z1Eh9) · [抖音](https://www.douyin.com/video/7719866265615093001) |
+| 2026-12-15 | GPT-6.3 Astra刷屏！GPT在各行各业能干啥？ | [B站](https://www.bilibili.com/video/BV1SmUPziE2Q) · [抖音](https://www.douyin.com/video/7719443503385759026) · [视频号](https://weixin.qq.com/sph/AaclJXCjA) |
+| 2026-12-14 | 2026 AI工具红黑榜：5个真省时间，3类只是假忙 | [B站](https://www.bilibili.com/video/BV1a1CDzdECp) · [抖音](https://www.douyin.com/video/7719024877948177673) · [视频号](https://weixin.qq.com/sph/A0XppTFtR) |
+
 ## 目录
 
 - media-ops-cycle/ — 全平台媒体运营统一技能
@@ -26,7 +34,7 @@ AI 媒体运营技能库（脱敏版）：B站 / 抖音 / 小红书 / 微信视�
 ## 脱敏说明
 
 - 账号名、品牌名、签名、栏目名等替换为占位（你的账号名 / 你的品牌名 / 示例账号 等）；按自己的账号在 templates/.media-ops-cycle/config.example.yaml 里改。
-- 自有作品 ID（BV 号 / 作品 ID）与自有作品数据、个人复盘数据已移除。
+- 自有作品 ID（BV 号 / 作品 ID）与自有作品数据、个人复盘数据已移除；仅本 README「近期视频」保留官方公开链接。
 - core/viral-lab/library/topics.json 为示例种子题材库（performance / lessons 留空），拿到后按自己后台数据回填。
 - 第三方公开爆款拆解的模型证据（core/viral-lab/models/success-models.json）属于方法论文库，保留原样。
 - evolution/ 只带协议、模板、自检与本仓库自己的 EVO 记录；私有源库的个人历史记录不随库同步。
