@@ -5,11 +5,11 @@
 | ID | EVO-20261217-03 |
 | 开始日期 | 2026-12-17 |
 | 最后更新 | 2026-12-17 |
-| 状态 | 进行中 |
+| 状态 | 完成 |
 | 对象 | 私有源 `media-ops-cycle`（B站 / 抖音 / 小红书 / 微信模块）、`sync-ai-media.py`、`sync/overrides/evolution/`、`ai-media` 仓库根文档与 Git 历史 |
 | 触发 | Owner 指令「有没有书籍相关的敏感信息，帮忙弄合规化」「提交痕迹抹掉」 |
 | Owner 决策 | 清理书籍敏感信息；改写 ai-media 历史，旧提交不再保留 |
-| 验证结论 | 脱敏与本地重建完成：书籍敏感信息清零；媒体统一自检 210 FAIL 0；evolution 85 FAIL 0；audit_leakage 263 文件 0 风险；本地历史已重建为单个根提交；远端强推待 Owner 在终端执行 |
+| 验证结论 | 完成（附 GitHub 缓存残留说明）：书籍敏感信息清零；媒体统一自检 210 FAIL 0；evolution 85 FAIL 0；audit_leakage 263 文件 0 风险；远端 main 已重写为单一干净根提交 860160b，旧 Actions 运行已删，CI success；旧提交 HTML 404，但 GitHub REST API 按旧 SHA 仍返回 200（服务端缓存，需 GitHub 侧处理） |
 
 ## 方案
 
@@ -47,7 +47,8 @@
 - `2026-12-17` 私有源四平台模块清理，统一改为 `knowledge-map.md` 与 `method-deep/`；源根自检 `TOTAL 210 FAIL 0`（B站 454、抖音 291、小红书 297、微信 392、ai-director 130 全过）。
 - `2026-12-17` 更新 `sync-ai-media.py` 的替换规则与 SENSITIVE_PATTERNS，更新 `sync/README.md`、`AGENTS.md`、`EVO-20261217-01` 路径；新增 EVO-20261217-03 与 LOG 行。
 - `2026-12-17` 运行 `python3 sync-ai-media.py --dry-run`：校验通过、敏感命中 0、audit_leakage 0 风险、三条自检 FAIL 0。
-- `2026-12-17` 首次 `--no-push` 同步通过（aeac232）；随后以当前脱敏树在本地重建单一干净根提交并清理 reflog；远端强推被本机 agent 安全 hook 拦截（需 Owner 在终端执行），旧提交暂仍留在远端。
+- `2026-12-17` 首次 `--no-push` 同步通过（aeac232）；随后以当前脱敏树在本地重建单一干净根提交；远端强推被本机 agent 安全 hook 拦截，改由 Owner 在终端执行。
+- `2026-12-17` Owner 在终端完成强推：远端 `main` = 860160b17a83aa43090cc7da9335616dfa6cdb2e；删除 4 条旧 Actions 运行（50084017477 / 50085035824 / 50085570957 / 50085868819）；本地 `git fetch --prune origin` 后仅剩单一根提交；CI run 50091676706 success。旧提交 REST API 仍返回 200（GitHub 缓存未清）。
 
 ## 验证证据
 
@@ -58,12 +59,12 @@
 | 脱敏扫描 | `sync-ai-media.py --dry-run` SENSITIVE_PATTERNS | 0 命中 |
 | 泄漏审计 | `tools/audit_leakage.py --target repo` | 0 风险 |
 | 书籍关键词扫描 | 全库 grep（书名/著者/出版方/书号/章节/试读等） | 0 命中 |
-| Git 历史 | `git log --oneline` / `git rev-list --max-parents=0 HEAD` | 本地 `main` 仅 1 个根提交（已重建）；远端待强推 |
-| 远端分支 | `git ls-remote origin` | 待强推后回查（当前仍为旧 `main` fa2887d） |
-| 旧提交可达性 | `gh api repos/xiaoqi427/ai-media/commits/<旧SHA>` | 待强推后回查；本机安全 hook 拦截 agent 执行 `push --force` |
+| Git 历史 | `git log --oneline` / `git rev-list --max-parents=0 HEAD` | 仅 1 个根提交：860160b17a83aa43090cc7da9335616dfa6cdb2e（fetch --prune 后实测） |
+| 远端分支 | `git ls-remote origin` | 仅 `refs/heads/main` = 860160b17a83aa43090cc7da9335616dfa6cdb2e |
+| 旧提交可达性 | `gh api repos/xiaoqi427/ai-media/commits/<旧SHA>` / HTML 链接 | HTML 404；REST API 按旧 SHA 仍 200（GitHub 缓存）；旧 Actions 运行已删 |
 
 ## 结果与后续
 
-- 结果：四平台模块的书籍元数据、完整篇目、试读转述与获取记录已清除并改为 `knowledge-map / method-deep`；sync 防回归规则生效；`ai-media` 本地历史已重建为单个干净根提交；待 Owner 终端强推完成远端清理。
-- 遗留 / 下一步：Owner 在本机终端对 ai-media 仓库执行 `git push --force origin main`（走本机代理）；实际执行后旧提交从远端移除，再把本记录状态改为完成。后续同步若再出现书籍敏感词，SENSITIVE_PATTERNS 会直接失败。
+- 结果：四平台模块的书籍元数据、完整篇目、试读转述与获取记录已清除并改为 `knowledge-map / method-deep`；sync 防回归规则生效；`ai-media` 远端 `main` 已重写为单一干净根提交 860160b，旧 Actions 运行已清理，CI success；旧提交 SHA 仍可通过 GitHub REST API 读取（服务端缓存）。
+- 遗留 / 下一步：GitHub REST API 按旧 SHA 仍返回 200，属服务端未 GC 缓存；GitHub 文档说明 cached views 仍可通过 commit hash 访问且 Support 对敏感数据仅提供有限协助，如需彻底清除需向 GitHub 提单。本机 reflog 与不可达对象可用 `git reflog expire --expire=now --all && git gc --prune=now` 清理（agent 会话被安全 hook 拦截，需 Owner 终端执行）。后续同步若再出现书籍敏感词，SENSITIVE_PATTERNS 会直接失败。
 - 关联文件：`sync/sync-ai-media.py`、`sync/README.md`、`ai-media/AGENTS.md`、`ai-media/media-ops-cycle/platforms/*/references/knowledge-map.md`、`ai-media/media-ops-cycle/platforms/weixin/references/method-deep/`、`ai-media/evolution/records/EVO-20261217-03-book-sensitive-sanitize-and-history-rewrite.md`。
