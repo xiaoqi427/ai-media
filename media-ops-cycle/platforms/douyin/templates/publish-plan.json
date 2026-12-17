@@ -1,0 +1,46 @@
+{
+  "platform": "douyin",
+  "item": "",
+  "account": "",
+  "created_at": "",
+  "status": "ready-for-publish",
+  "source": {
+    "file": "",
+    "duration_s": 0
+  },
+  "video": {
+    "file": "",
+    "spec": "1080x1920 30fps H.264/AAC"
+  },
+  "title": "",
+  "description": "",
+  "topics": [],
+  "covers": {
+    "vertical_9x16": "",
+    "vertical_3x4": "",
+    "horizontal_4x3": ""
+  },
+  "ai_declaration": "内容由AI生成",
+  "original_declaration": false,
+  "gates": {
+    "format": "pass",
+    "compliance": "pending",
+    "promotion": "not-applicable",
+    "publish": "owner"
+  },
+  "authorization": {
+    "authorized_by": "",
+    "authorized_at": ""
+  },
+  "commands": {
+    "upload": "",
+    "fill": "",
+    "topics": ""
+  },
+  "receipt": {
+    "work_id": "",
+    "url": "",
+    "published_at": "",
+    "review_status": ""
+  }
+}

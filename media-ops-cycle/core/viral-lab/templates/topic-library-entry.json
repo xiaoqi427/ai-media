@@ -1,0 +1,26 @@
+{
+  "id": "tp-20261214-999",
+  "title": "示例选题标题：一个具体承诺",
+  "status": "candidate",
+  "platforms": [
+    "bilibili"
+  ],
+  "archetype": "topic.tutorial",
+  "pillar": "AI效率工具",
+  "audience": "目标观众（具体到一类人）",
+  "pain": "具体痛点",
+  "promise": "看完能得到的具体结果",
+  "evidence": [
+    "实测录屏",
+    "可核验数据"
+  ],
+  "model_combo": "hook.pain-point|structure.tutorial-step|emotion.relief|topic.tutorial|package.number-title|interaction.checklist-share|craft.steady-subtitle",
+  "source_teardowns": [],
+  "score": 80,
+  "performance": {},
+  "lessons": [],
+  "notes": "",
+  "created_at": "2026-12-14",
+  "updated_at": "2026-12-14",
+  "published_at": ""
+}

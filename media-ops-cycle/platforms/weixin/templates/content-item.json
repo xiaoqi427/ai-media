@@ -1,0 +1,67 @@
+{
+  "id": "weixin-YYYYMMDD-slug",
+  "title": "",
+  "platform": "weixin",
+  "form": "video",
+  "stage": "positioning",
+  "status": "draft",
+  "owner_role": "content-planner",
+  "account": {
+    "video": "",
+    "official": "",
+    "positioning": "",
+    "profile_ready": false
+  },
+  "trend_scan": {
+    "scanned_at": "",
+    "samples": 0,
+    "conclusion": ""
+  },
+  "content": {
+    "angle": "",
+    "hook": "",
+    "outline": "",
+    "evidence": []
+  },
+  "packaging": {
+    "short_title": "",
+    "title": "",
+    "description": "",
+    "digest": "",
+    "topics": [],
+    "covers": {
+      "vertical_3x4": "",
+      "vertical_9x16": "",
+      "vertical_6x7": "",
+      "wide": "",
+      "square": ""
+    },
+    "layout": ""
+  },
+  "production": {
+    "video_file": "",
+    "article_file": "",
+    "subtitles": "",
+    "images": []
+  },
+  "publish": {
+    "authorized_by": "",
+    "published_at": "",
+    "video_work_id": "",
+    "article_url": "",
+    "review_status": ""
+  },
+  "promotion": {
+    "content_heat_budget": 0,
+    "approved_by": "",
+    "goal": ""
+  },
+  "gates": {
+    "format": "pending",
+    "compliance": "pending",
+    "promotion": "pending",
+    "publish": "pending"
+  },
+  "handoffs": [],
+  "updated_at": ""
+}

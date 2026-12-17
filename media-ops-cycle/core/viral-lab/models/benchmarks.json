@@ -1,0 +1,45 @@
+{
+  "schema_version": "viral-benchmarks.v1",
+  "version": "0.2",
+  "updated_at": "2026-12-17",
+  "note": "内部经验阈值 v0.2（诊断起点，不是平台官方标准）：在 v0.1 基础上加入 3 秒完播参考线（默认 50%，视频号 45%）与每 100 次播放的两段漏斗；3 秒低先修开头不先砍时长。后续用账号近 10 条中位数覆盖，且只用于和自己比。",
+  "defaults": {
+    "distribution_floor": 500,
+    "distribution_severe_ratio": 0.2,
+    "cover_ctr_min": 4.0,
+    "avg_view_ratio_min": 30.0,
+    "three_sec_rate_min": 50.0,
+    "complete_rate_min": 20.0,
+    "two_sec_bounce_max": 50.0,
+    "like_rate_min": 3.0,
+    "comment_rate_min": 0.3,
+    "share_rate_min": 0.5,
+    "fav_rate_min": 1.0,
+    "follow_rate_min": 0.3
+  },
+  "platform_overrides": {
+    "douyin": {
+      "avg_view_ratio_min": 25.0,
+      "two_sec_bounce_max": 55.0,
+      "cover_ctr_min": 3.0
+    },
+    "bilibili": {
+      "distribution_floor": 300,
+      "avg_view_ratio_min": 30.0,
+      "fav_rate_min": 2.0
+    },
+    "xiaohongshu": {
+      "distribution_floor": 300,
+      "cover_ctr_min": 5.0,
+      "avg_view_ratio_min": 30.0,
+      "fav_rate_min": 2.0
+    },
+    "weixin": {
+      "distribution_floor": 300,
+      "avg_view_ratio_min": 25.0,
+      "three_sec_rate_min": 45.0,
+      "share_rate_min": 0.3,
+      "fav_rate_min": 0.5
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "weixin-ops-cycle.flow.v1",
+  "platform": "weixin",
+  "content_forms": [
+    "video",
+    "article",
+    "both"
+  ],
+  "stages": [
+    "positioning",
+    "trend-scan",
+    "topic",
+    "script",
+    "packaging",
+    "produce",
+    "qa",
+    "compliance",
+    "publish-gate",
+    "publish",
+    "retro"
+  ],
+  "statuses": [
+    "draft",
+    "in-progress",
+    "producing",
+    "exported",
+    "ready-for-publish",
+    "published",
+    "measured",
+    "archived"
+  ],
+  "roles": [
+    "content-planner",
+    "script-writer",
+    "packager",
+    "producer",
+    "qa-inspector",
+    "compliance-checker",
+    "publisher",
+    "owner"
+  ],
+  "gates": {
+    "format": {
+      "mode": "auto",
+      "on_fail": "block"
+    },
+    "compliance": {
+      "mode": "auto",
+      "on_fail": "block"
+    },
+    "promotion": {
+      "mode": "manual",
+      "assignee": "human:owner",
+      "on_fail": "block"
+    },
+    "publish": {
+      "mode": "manual",
+      "assignee": "human:owner",
+      "on_fail": "block"
+    }
+  },
+  "owner_checkpoints": [
+    "publish",
+    "promotion"
+  ],
+  "default_content_dir": "content-studio/weixin/<item>/"
+}

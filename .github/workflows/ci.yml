@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: media-ops-cycle selftest
+        working-directory: media-ops-cycle
+        run: python3 scripts/selftest.py
+
+      - name: audit leakage (whole repo)
+        working-directory: media-ops-cycle
+        run: python3 tools/audit_leakage.py --target ..
+
+      - name: evolution selftest
+        run: python3 evolution/selftest.py

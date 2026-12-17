@@ -1,0 +1,62 @@
+{
+  "platform": "weixin",
+  "form": "video",
+  "item": "",
+  "account": "",
+  "created_at": "",
+  "status": "draft",
+  "source": {
+    "file": "",
+    "duration_s": 0
+  },
+  "video": {
+    "file": "",
+    "spec": "1080x1920 30fps H.264/AAC"
+  },
+  "short_title": "",
+  "description": "",
+  "topics": [],
+  "covers": {
+    "vertical_9x16": "",
+    "vertical_3x4": "",
+    "vertical_6x7": "",
+    "horizontal_4x3": ""
+  },
+  "declarations": {
+    "ai_generated": false,
+    "ai_text": false,
+    "original": false,
+    "commercial": false
+  },
+  "gates": {
+    "format": "fail",
+    "compliance": "pending",
+    "promotion": "not-applicable",
+    "publish": "owner"
+  },
+  "authorization": {
+    "authorized_by": "",
+    "authorized_at": ""
+  },
+  "publish_options": {
+    "collection": "",
+    "location": "",
+    "activity": "",
+    "extension_link": "",
+    "scheduled_at": "",
+    "visibility": "public"
+  },
+  "commands": {
+    "upload": "",
+    "fill": "",
+    "topics": ""
+  },
+  "format_checks": [],
+  "warnings": [],
+  "receipt": {
+    "work_id": "",
+    "url": "",
+    "published_at": "",
+    "review_status": ""
+  }
+}

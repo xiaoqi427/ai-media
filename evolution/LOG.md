@@ -1,0 +1,9 @@
+# 进化总索引（LOG）
+
+> 最新在上。每条进化的方案、执行日志与验证证据都在对应记录里。格式见 `README.md`。
+
+| ID | 开始日期 | 状态 | 这次进化 | 对象 | 结果 / 证据 |
+|---|---|---|---|---|---|
+| [EVO-20261217-03](records/EVO-20261217-03-book-sensitive-sanitize-and-history-rewrite.md) | 2026-12-17 | 进行中 | 书籍敏感信息脱敏（knowledge-map / method-deep 重命名与重写）+ ai-media 提交历史重写 | `media-ops-cycle` 四平台模块、`sync-ai-media.py`、`AGENTS.md`、`sync/README.md`、`ai-media` Git 历史 | 自检 210/0 + evolution 85/0；扫描 0；audit 0 风险；本地历史已重建单根提交，远端强推待 Owner 终端执行 |
+| [EVO-20261217-02](records/EVO-20261217-02-ci-and-issue-automation.md) | 2026-12-17 | 完成 | 加 GitHub Actions CI（三条自检）+ webhook 多事件自动跟进（领活 / issue 评论 / PR 合并 / CI 失败）+ 仓库 description/topics | `.github/workflows/ci.yml`、`AGENTS.md`、`README.md`、GitHub webhook、Orca 自动化 | CI run 50084017477 / 50085035824 / 50085570957 success；本地三条自检 FAIL 0；issue_comment 新评论唤醒 run 2/7 静默无副作用、删评论被过滤；收紧规则后 workflow_run in_progress/requested 被过滤、completed(success) run 8 静默；Orca 单条 webhook 规则（event/action in 过滤）+ 提示词分流 |
+| [EVO-20261217-01](records/EVO-20261217-01-orca-status-labels-and-modules.md) | 2026-12-17 | 完成 | 补齐 ai-director / evolution 兄弟模块 + 流程标签对齐 Orca 状态词（已计划 / 进行中 / 等待中 / 需要你 / 已完成 / 已取消）+ AGENTS 补合规协议、EVO 记录与技能路由 | `ai-director/`、`evolution/`、`.github/`、`AGENTS.md`、`README.md`、`media-ops-cycle/SKILL.md` | 统一自检 FAIL 0（含 ai-director）、evolution selftest FAIL 0、audit_leakage 0 风险；流程 6 + 分类 13 标签回读 |

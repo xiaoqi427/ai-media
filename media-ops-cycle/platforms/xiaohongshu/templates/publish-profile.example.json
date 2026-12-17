@@ -1,0 +1,8 @@
+{
+  "publish_url": "<图文发布页入口>",
+  "expected_account": "<Owner 账号显示名>",
+  "chrome_profile_dir": "<专用浏览器 profile 目录>",
+  "publish_kit_dir": "<item>/publish-kit",
+  "evidence_dir": "<workspace>/results/<task>/evidence",
+  "notes": "只放入口与路径，不写账号、口令、Cookie、Token 等凭据。"
+}

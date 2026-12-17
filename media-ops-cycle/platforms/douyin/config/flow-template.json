@@ -1,0 +1,46 @@
+{
+  "schema": "douyin-ops-cycle.flow.v1",
+  "platform": "douyin",
+  "content_form": "vertical-video",
+  "stages": [
+    "positioning",
+    "trend-scan",
+    "topic",
+    "script",
+    "packaging",
+    "produce",
+    "qa",
+    "compliance",
+    "publish-gate",
+    "publish",
+    "retro"
+  ],
+  "statuses": [
+    "draft",
+    "in-progress",
+    "producing",
+    "exported",
+    "ready-for-publish",
+    "published",
+    "measured",
+    "archived"
+  ],
+  "roles": [
+    "content-planner",
+    "script-writer",
+    "packager",
+    "producer",
+    "qa-inspector",
+    "compliance-checker",
+    "publisher",
+    "owner"
+  ],
+  "gates": {
+    "format": { "mode": "auto", "on_fail": "block" },
+    "compliance": { "mode": "auto", "on_fail": "block" },
+    "promotion": { "mode": "manual", "assignee": "human:owner", "on_fail": "block" },
+    "publish": { "mode": "manual", "assignee": "human:owner", "on_fail": "block" }
+  },
+  "owner_checkpoints": ["publish", "promotion"],
+  "default_content_dir": "content-studio/douyin/<item>/"
+}

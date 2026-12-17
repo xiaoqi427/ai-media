@@ -1,0 +1,26 @@
+{
+  "id": "xhs-20260101-example-slug",
+  "title": "<工作项标题>",
+  "platform": "xiaohongshu",
+  "stage": "positioning",
+  "status": "draft",
+  "owner_role": "content-planner",
+  "inputs": [],
+  "outputs": [],
+  "gates": {
+    "format": {
+      "status": "pending"
+    },
+    "quality": {
+      "status": "pending"
+    },
+    "compliance": {
+      "status": "pending"
+    },
+    "publish": {
+      "status": "pending"
+    }
+  },
+  "handoffs": [],
+  "updated_at": "<ISO-8601 时间>"
+}

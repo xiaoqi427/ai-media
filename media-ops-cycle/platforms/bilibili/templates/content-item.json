@@ -1,0 +1,76 @@
+{
+  "id": "bili-20260101-example-slug",
+  "title": "<工作项标题>",
+  "platform": "bilibili",
+  "stage": "positioning",
+  "status": "draft",
+  "owner_role": "content-planner",
+  "inputs": [],
+  "outputs": [],
+  "gates": {
+    "format": {
+      "status": "pending"
+    },
+    "compliance": {
+      "status": "pending"
+    },
+    "spend": {
+      "status": "pending"
+    },
+    "publish": {
+      "status": "pending"
+    }
+  },
+  "account": {
+    "lifecycle_stage": "",
+    "persona": "",
+    "username": "",
+    "pillars": [],
+    "capacity": ""
+  },
+  "content": {
+    "needs": [],
+    "viewpoint": "",
+    "hook": "",
+    "share_trigger": ""
+  },
+  "packaging": {
+    "title": "",
+    "cover": "",
+    "partition": "",
+    "tags": [],
+    "scheduled_at": ""
+  },
+  "production": {
+    "tool": "huasheng-hs",
+    "pid": "<hs 项目号>",
+    "run_id": "<run id>",
+    "quote_peanuts": 0,
+    "cost_peanuts": 0,
+    "export_file": "<素材目录内相对路径>"
+  },
+  "publish": {
+    "bvid": "",
+    "authorized_at": "",
+    "submitted_at": "",
+    "review_state": "pending"
+  },
+  "ops": {
+    "pinned_comment": "pending",
+    "collection": "pending",
+    "danmaku_triggers": [],
+    "three_click": "",
+    "collab": "",
+    "cross_platform": "",
+    "checked_at": ""
+  },
+  "trend_scan": {
+    "scanned_at": "",
+    "source": "",
+    "sample_size": 0,
+    "candidates": [],
+    "new_patterns": []
+  },
+  "handoffs": [],
+  "updated_at": "<ISO-8601 时间>"
+}

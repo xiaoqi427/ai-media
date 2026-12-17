@@ -1,0 +1,28 @@
+name: "AI 任务 · 平台-小红书"
+description: "修改 platforms/xiaohongshu（自动带 流程:已计划 + 分类:平台-小红书；涉及多块请再补其它 分类 标签）"
+title: "[平台-小红书] "
+labels: ["流程:已计划", "分类:平台-小红书"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 要改什么
+      description: 写具体：改哪个文件、哪几条、从什么改成什么。
+      placeholder: "例：platforms/xiaohongshu 的某模板加一行字段。"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 怎样算做完（改哪些文件、跑什么自检、达到什么结果）。
+      placeholder: "例：改 1 个文件；media-ops-cycle/scripts/selftest.py 全过；audit_leakage 0 风险。"
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: 约束与备注（可选）
+      description: 不能动的地方、参考资料、风格要求等。
+    validations:
+      required: false

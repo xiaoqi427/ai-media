@@ -1,0 +1,1746 @@
+{
+  "schema_version": "viral-models.v1",
+  "updated_at": "2026-12-15",
+  "description": "成功逻辑模型库：六维可组合零件。seed 为经验假设，candidate / validated 由 viral_lab.py learn 按拆解证据自动升级（≥3 位不同创作者命中 → validated）。",
+  "validation_rule": "同一模型需在 ≥3 位不同创作者（creator 去重）的拆解样本中命中，confidence 升为 validated。",
+  "dimensions": {
+    "hook": {
+      "label": "钩子模型",
+      "question": "前 3 秒 / 前 30 秒靠什么留住人？"
+    },
+    "structure": {
+      "label": "结构模型",
+      "question": "中段靠什么推进，冷区怎么避免？"
+    },
+    "emotion": {
+      "label": "情绪模型",
+      "question": "调动观众哪种情绪，为什么愿意看完或分享？"
+    },
+    "topic": {
+      "label": "题材模型",
+      "question": "这条属于哪种被验证过的题材原型？"
+    },
+    "package": {
+      "label": "包装模型",
+      "question": "标题与封面用什么形式承诺结果？"
+    },
+    "interaction": {
+      "label": "互动模型",
+      "question": "弹幕 / 评论 / 分享靠什么触发？"
+    },
+    "craft": {
+      "label": "成片手艺",
+      "question": "同样的内容靠什么拍得/剪得/配得不死板？"
+    }
+  },
+  "models": [
+    {
+      "id": "hook.counter-intuitive",
+      "dimension": "hook",
+      "name": "反常识开场",
+      "definition": "先抛出一个与常识相反的判断，制造认知缺口，再用内容兑现。",
+      "formula": "你以为{常见做法}，其实{相反结论}。",
+      "fit": "存在明确、可证伪的大众误区，且手上有证据能推翻。",
+      "risk": "为反而反、无证据会被评论区反噬。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-6aec516a000000001501744d",
+          "creator": "Cyrus宇"
+        },
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        }
+      ],
+      "distinct_creators": 4,
+      "evidence_count": 4,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "hook.data-shock",
+      "dimension": "hook",
+      "name": "数据冲击",
+      "definition": "用可核验的具体数字开场，把结果的分量先摆出来。",
+      "formula": "{对象}让我的{指标}从{旧值}变成{新值}。",
+      "fit": "手上有真实账单、耗时或对比数据可展示。",
+      "risk": "数字必须可核验，夸大或前后矛盾会被评论区抓住。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-7678352373328235802",
+          "creator": "姜胡说"
+        }
+      ],
+      "distinct_creators": 1,
+      "evidence_count": 1,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "hook.suspense",
+      "dimension": "hook",
+      "name": "悬念开场",
+      "definition": "先抛结果的一角或未完成的事，让观众等答案。",
+      "formula": "我花了{时间}做了{事}，结果{留白}……",
+      "fit": "过程有转折或意外，答案值得等。",
+      "risk": "悬念太弱或兑现太慢，开头就流失。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-bv16worbfesh",
+          "creator": "影视飓风"
+        },
+        {
+          "teardown_id": "td-20261215-bv1vz4y1a7lt",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 2,
+      "evidence_count": 2,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "hook.pain-point",
+      "dimension": "hook",
+      "name": "痛点直击",
+      "definition": "用观众正在经历的具体麻烦开场，让目标人群立刻对号入座。",
+      "formula": "为什么你用{工具/方法}总是{痛点}？",
+      "fit": "痛点具体、高频，目标人群一听就懂。",
+      "risk": "痛点太泛或太像广告，观众划走。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-6aec516a000000001501744d",
+          "creator": "Cyrus宇"
+        },
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-7713152448789896042",
+          "creator": "阿王加二"
+        },
+        {
+          "teardown_id": "td-20261215-bv1n84y1u7d7",
+          "creator": "老麦的工具库"
+        },
+        {
+          "teardown_id": "td-20261215-bv1qmfqbuerd",
+          "creator": "豆芽AI笔记本"
+        }
+      ],
+      "distinct_creators": 5,
+      "evidence_count": 5,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "hook.result-first",
+      "dimension": "hook",
+      "name": "结果前置",
+      "definition": "先把最终效果或成品丢出来，再回头讲过程。",
+      "formula": "先看结果：{效果画面}。再看我是怎么做到的。",
+      "fit": "成品有视觉冲击或一眼可验证。",
+      "risk": "结果不够惊艳时，开场即流失。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-6aeb0abd000000000602c2bc",
+          "creator": "鲤哥builder"
+        },
+        {
+          "teardown_id": "td-20261215-7678352373328235802",
+          "creator": "姜胡说"
+        },
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        },
+        {
+          "teardown_id": "td-20261215-bv1qmfqbuerd",
+          "creator": "豆芽AI笔记本"
+        },
+        {
+          "teardown_id": "td-20261215-bv1v4yebxerf",
+          "creator": "田同学Tino"
+        }
+      ],
+      "distinct_creators": 6,
+      "evidence_count": 6,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "hook.question",
+      "dimension": "hook",
+      "name": "问句引发",
+      "definition": "用假设式或选择式问题勾起好奇。",
+      "formula": "如果{技术}能做到{事}，会怎样？",
+      "fit": "问题与观众利益相关，答案有信息增量。",
+      "risk": "问题太空泛会变成标题党。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-7713152448789896042",
+          "creator": "阿王加二"
+        },
+        {
+          "teardown_id": "td-20261215-bv16worbfesh",
+          "creator": "影视飓风"
+        }
+      ],
+      "distinct_creators": 2,
+      "evidence_count": 2,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "hook.identity",
+      "dimension": "hook",
+      "name": "身份共鸣",
+      "definition": "直接点名某类人的处境，让目标观众觉得「说的就是我」。",
+      "formula": "如果你是{人群}，这条一定要看完。",
+      "fit": "账号受众边界清晰，人群身份可识别。",
+      "risk": "圈层太窄限制播放；身份标签贴错会翻车。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-6aeb0abd000000000602c2bc",
+          "creator": "鲤哥builder"
+        },
+        {
+          "teardown_id": "td-20261215-bv1n84y1u7d7",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 2,
+      "evidence_count": 2,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "hook.contrast",
+      "dimension": "hook",
+      "name": "对比冲突",
+      "definition": "把两个强反差对象同框，冲突本身就是看点。",
+      "formula": "{贵/旧/慢} vs {便宜/新/快}：差别有多大？",
+      "fit": "对比双方有代表性，对比维度明确。",
+      "risk": "对比不公平会被评论区抓住。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-bv1v4yebxerf",
+          "creator": "田同学Tino"
+        },
+        {
+          "teardown_id": "td-20261215-bv1vz4y1a7lt",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 2,
+      "evidence_count": 2,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "structure.result-first",
+      "dimension": "structure",
+      "name": "结论前置",
+      "definition": "开头先给结论或榜单，再逐条给证据与过程。",
+      "formula": "先说结论 → 为什么 → 证据 → 适用边界。",
+      "fit": "结论明确、有争议度或强实用性。",
+      "risk": "结论之后没有信息增量，观众拿完就走。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "structure.listicle",
+      "dimension": "structure",
+      "name": "清单体",
+      "definition": "把内容拆成 N 个并列条目，每条约 1–2 分钟，有编号有小结。",
+      "formula": "N 个{对象}：逐条讲「是什么 + 为什么 + 怎么用」。",
+      "fit": "内容可枚举，每项独立成立。",
+      "risk": "条目同质化、凑数会被跳着看。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-7713152448789896042",
+          "creator": "阿王加二"
+        },
+        {
+          "teardown_id": "td-20261215-bv1n84y1u7d7",
+          "creator": "老麦的工具库"
+        },
+        {
+          "teardown_id": "td-20261215-bv1qmfqbuerd",
+          "creator": "豆芽AI笔记本"
+        },
+        {
+          "teardown_id": "td-20261215-bv1vz4y1a7lt",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 4,
+      "evidence_count": 5,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "structure.test-compare",
+      "dimension": "structure",
+      "name": "实测对比",
+      "definition": "同一任务让多个对象同台，用统一测试规则给结果。",
+      "formula": "统一任务 + 统一规则 → 逐项实测 → 一张表给结论。",
+      "fit": "观众正在纠结选哪个，且可控制变量实测。",
+      "risk": "测试规则不公平或样本太小，结论站不住。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-bv1v4yebxerf",
+          "creator": "田同学Tino"
+        }
+      ],
+      "distinct_creators": 1,
+      "evidence_count": 1,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "structure.workflow-record",
+      "dimension": "structure",
+      "name": "全流程实录",
+      "definition": "从零开始真实记录做完一件东西的全过程，包含翻车。",
+      "formula": "目标 → 步骤 1…N → 中途翻车 → 最终结果。",
+      "fit": "过程有真实展示价值，结果可交付。",
+      "risk": "流水账没重点；必须提前设计看点与转折。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-6aeb0abd000000000602c2bc",
+          "creator": "鲤哥builder"
+        },
+        {
+          "teardown_id": "td-20261215-bv16worbfesh",
+          "creator": "影视飓风"
+        }
+      ],
+      "distinct_creators": 3,
+      "evidence_count": 3,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "structure.red-black-list",
+      "dimension": "structure",
+      "name": "红黑榜",
+      "definition": "按使用场景给对象分级（红榜/黑榜、能用/别碰），立场鲜明。",
+      "formula": "红榜 {N} 个 + 黑榜 {M} 类 + 每项一句理由。",
+      "fit": "观众要快速避坑或抄作业。",
+      "risk": "对类不对家，第三方要打码；别为骂而骂。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "structure.story-arc",
+      "dimension": "structure",
+      "name": "故事弧",
+      "definition": "用「目标—受阻—转折—结局」的叙事线推进，让内容有代入感。",
+      "formula": "起因 → 冲突 → 尝试失败 → 转折 → 结果。",
+      "fit": "有真实经历或完整事件可讲。",
+      "risk": "虚构经历或煽情过度会失去信任。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        }
+      ],
+      "distinct_creators": 1,
+      "evidence_count": 1,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "structure.pasp",
+      "dimension": "structure",
+      "name": "问题-方案-证据",
+      "definition": "先讲清问题与代价，再给方案，最后用证据证明有效。",
+      "formula": "Problem → Agitate → Solution → Proof。",
+      "fit": "痛点明确、方案可验证。",
+      "risk": "问题铺垫过长，观众在方案前流失。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-6aeb0abd000000000602c2bc",
+          "creator": "鲤哥builder"
+        },
+        {
+          "teardown_id": "td-20261215-6aec516a000000001501744d",
+          "creator": "Cyrus宇"
+        },
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-7678352373328235802",
+          "creator": "姜胡说"
+        },
+        {
+          "teardown_id": "td-20261215-bv16worbfesh",
+          "creator": "影视飓风"
+        }
+      ],
+      "distinct_creators": 5,
+      "evidence_count": 5,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "structure.tutorial-step",
+      "dimension": "structure",
+      "name": "教程递进",
+      "definition": "按操作顺序分步教学，每步给可复制的提示词、参数或截图。",
+      "formula": "第 1 步 → 第 2 步 → 第 3 步 → 成品与常见错误。",
+      "fit": "观众想跟着做，步骤可复现。",
+      "risk": "步骤含糊或信息密度低，收藏率上不去。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-6aec516a000000001501744d",
+          "creator": "Cyrus宇"
+        },
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-7678352373328235802",
+          "creator": "姜胡说"
+        },
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        }
+      ],
+      "distinct_creators": 4,
+      "evidence_count": 4,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "structure.challenge",
+      "dimension": "structure",
+      "name": "挑战/实验",
+      "definition": "设定一个限制或挑战，记录能否完成，结果自带悬念。",
+      "formula": "规则限制 + 开始挑战 + 过程记录 + 结果判定。",
+      "fit": "挑战结果不确定，有可看性。",
+      "risk": "剧本感太强会被质疑摆拍；结局平庸则虎头蛇尾。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "emotion.curiosity",
+      "dimension": "emotion",
+      "name": "好奇",
+      "definition": "用信息缺口驱动看完：先露一角，答案留到后面。",
+      "formula": "看到一半就停不下来：{悬念句}",
+      "fit": "内容确有信息增量或反转。",
+      "risk": "故弄玄虚、答案平平会掉粉。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-7678352373328235802",
+          "creator": "姜胡说"
+        },
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        },
+        {
+          "teardown_id": "td-20261215-7713152448789896042",
+          "creator": "阿王加二"
+        },
+        {
+          "teardown_id": "td-20261215-bv16worbfesh",
+          "creator": "影视飓风"
+        },
+        {
+          "teardown_id": "td-20261215-bv1vz4y1a7lt",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 6,
+      "evidence_count": 6,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "emotion.relief",
+      "dimension": "emotion",
+      "name": "释然",
+      "definition": "把纠结讲清并给出路，让观众松一口气。",
+      "formula": "别再纠结了：{一句话结论}。",
+      "fit": "观众面对选择或焦虑，需要一锤定音的建议。",
+      "risk": "结论轻率、没有依据会误导。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-6aeb0abd000000000602c2bc",
+          "creator": "鲤哥builder"
+        },
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-bv1n84y1u7d7",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 3,
+      "evidence_count": 3,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "emotion.anxiety-relief",
+      "dimension": "emotion",
+      "name": "焦虑→释然",
+      "definition": "先戳中「怕踩坑、怕落后」的焦虑，再给可执行的解法。",
+      "formula": "再不{行动}就{坏结果}——但照这 {N} 步就能{好结果}。",
+      "fit": "痛点真实存在，且解法可执行。",
+      "risk": "贩卖焦虑过度会招反感，必须给出路。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-6aec516a000000001501744d",
+          "creator": "Cyrus宇"
+        },
+        {
+          "teardown_id": "td-20261215-bv1qmfqbuerd",
+          "creator": "豆芽AI笔记本"
+        }
+      ],
+      "distinct_creators": 2,
+      "evidence_count": 2,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "emotion.recognition",
+      "dimension": "emotion",
+      "name": "认同",
+      "definition": "说出观众心里想说但没说出口的话，或复刻共同经历。",
+      "formula": "是不是每次{场景}，你都{共同经历}？",
+      "fit": "观众有高度共同的经历或观点。",
+      "risk": "自说自话、不接地气就无法共鸣。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-6aec516a000000001501744d",
+          "creator": "Cyrus宇"
+        },
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-7713152448789896042",
+          "creator": "阿王加二"
+        },
+        {
+          "teardown_id": "td-20261215-bv1n84y1u7d7",
+          "creator": "老麦的工具库"
+        },
+        {
+          "teardown_id": "td-20261215-bv1qmfqbuerd",
+          "creator": "豆芽AI笔记本"
+        }
+      ],
+      "distinct_creators": 5,
+      "evidence_count": 5,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "emotion.superiority",
+      "dimension": "emotion",
+      "name": "优越感（懂行）",
+      "definition": "给观众可以拿去「显得懂行」的谈资、清单或判断。",
+      "formula": "以后别人问{问题}，你就把这张表甩给他。",
+      "fit": "内容有可转述的硬知识或判断标准。",
+      "risk": "知识不准确会被专业观众打脸。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-7678352373328235802",
+          "creator": "姜胡说"
+        },
+        {
+          "teardown_id": "td-20261215-bv1v4yebxerf",
+          "creator": "田同学Tino"
+        }
+      ],
+      "distinct_creators": 2,
+      "evidence_count": 2,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "emotion.righteous",
+      "dimension": "emotion",
+      "name": "避坑正义感",
+      "definition": "站在消费者一侧揭穿夸大宣传，替观众出气。",
+      "formula": "{宣传语}？我实测了：{真相}。",
+      "fit": "存在明显夸大宣传且有实测证据。",
+      "risk": "对事不对人、别造谣；第三方需打码。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "emotion.awe",
+      "dimension": "emotion",
+      "name": "惊叹",
+      "definition": "用超预期效果或规模让人「哇」。",
+      "formula": "这居然是{工具}{时间}做出来的？",
+      "fit": "效果超出预期且可视觉化。",
+      "risk": "预告很炸、内容缩水会被反噬。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-6aeb0abd000000000602c2bc",
+          "creator": "鲤哥builder"
+        },
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        },
+        {
+          "teardown_id": "td-20261215-bv16worbfesh",
+          "creator": "影视飓风"
+        },
+        {
+          "teardown_id": "td-20261215-bv1v4yebxerf",
+          "creator": "田同学Tino"
+        },
+        {
+          "teardown_id": "td-20261215-bv1vz4y1a7lt",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 6,
+      "evidence_count": 6,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "topic.test-compare",
+      "dimension": "topic",
+      "name": "实测对比",
+      "definition": "同一任务让多个工具或方案同台实测，给出明确结论。",
+      "formula": "{场景}实测：{A} vs {B}，谁更值得用？",
+      "fit": "观众正在选型，且可实机测试。",
+      "risk": "测试不公平或样本不足，结论会被质疑。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-bv1v4yebxerf",
+          "creator": "田同学Tino"
+        }
+      ],
+      "distinct_creators": 1,
+      "evidence_count": 1,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "topic.pitfall-list",
+      "dimension": "topic",
+      "name": "避坑/红黑榜",
+      "definition": "按使用场景给工具或方法分级，明确指出哪些别碰。",
+      "formula": "{年份} {赛道}红黑榜：只留 {N} 个，{M} 类别碰。",
+      "fit": "赛道工具过剩、观众有避坑需求。",
+      "risk": "对类不对家，第三方要打码；不做无依据贬损。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "topic.workflow-record",
+      "dimension": "topic",
+      "name": "全流程实录",
+      "definition": "用 AI 或其他工具从 0 做出一件真实的东西，过程和结果都给看。",
+      "formula": "我用 {工具} 从 0 做了 {成果}，全程实录。",
+      "fit": "能产出真实可展示的结果，过程可录屏。",
+      "risk": "无结果或过程造假会掉信任。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-6aeb0abd000000000602c2bc",
+          "creator": "鲤哥builder"
+        },
+        {
+          "teardown_id": "td-20261215-6aec516a000000001501744d",
+          "creator": "Cyrus宇"
+        },
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-7678352373328235802",
+          "creator": "姜胡说"
+        },
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        },
+        {
+          "teardown_id": "td-20261215-bv16worbfesh",
+          "creator": "影视飓风"
+        }
+      ],
+      "distinct_creators": 7,
+      "evidence_count": 7,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "topic.tool-roundup",
+      "dimension": "topic",
+      "name": "工具清单",
+      "definition": "按场景筛出 N 个工具，各给一句适用人群与理由。",
+      "formula": "N 个 {场景} 工具：第 {k} 个几乎没人知道。",
+      "fit": "工具经过实测、有真实使用体验。",
+      "risk": "凑数或云评测会被评论区拆穿。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-7713152448789896042",
+          "creator": "阿王加二"
+        },
+        {
+          "teardown_id": "td-20261215-bv1n84y1u7d7",
+          "creator": "老麦的工具库"
+        },
+        {
+          "teardown_id": "td-20261215-bv1qmfqbuerd",
+          "creator": "豆芽AI笔记本"
+        },
+        {
+          "teardown_id": "td-20261215-bv1vz4y1a7lt",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 3,
+      "evidence_count": 4,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "topic.tutorial",
+      "dimension": "topic",
+      "name": "保姆教程",
+      "definition": "手把手分步教程，给可复制的提示词、参数和步骤。",
+      "formula": "{任务}保姆级教程：{N} 步 + {M} 个提示词，直接抄。",
+      "fit": "步骤可复现，结果可验证。",
+      "risk": "步骤含糊、藏着掖着会被差评。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "topic.flop-retro",
+      "dimension": "topic",
+      "name": "翻车复盘",
+      "definition": "复盘一次真实的失败或翻车，讲清原因与教训。",
+      "formula": "我用 {方法} 做了 {事}，第 {N} 天翻车了——原因值得所有人看。",
+      "fit": "有真实翻车记录和可以公开的教训。",
+      "risk": "只卖惨不提炼教训，观众得不到价值。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "topic.hot-take",
+      "dimension": "topic",
+      "name": "热点解读",
+      "definition": "用热点事件切入，给出差异化观点或可复用方法论。",
+      "formula": "{热点}刷屏了，但没人告诉你{关键点}。",
+      "fit": "热点与账号赛道相关，能给出信息增量。",
+      "risk": "追热点失焦、观点站队过猛或很快过期。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-7678352373328235802",
+          "creator": "姜胡说"
+        },
+        {
+          "teardown_id": "td-20261215-bv1v4yebxerf",
+          "creator": "田同学Tino"
+        }
+      ],
+      "distinct_creators": 2,
+      "evidence_count": 2,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "topic.cost-ledger",
+      "dimension": "topic",
+      "name": "省钱账本/成本实测",
+      "definition": "把真实账单和成本算清楚，用数字说话。",
+      "formula": "我把 {工具} 用了一个月，账单是 {数字}。",
+      "fit": "有真实账单或成本数据可展示。",
+      "risk": "数字必须真实，不能编造或只算一半。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "topic.ai-showcase",
+      "dimension": "topic",
+      "name": "AI 整活/作品展示",
+      "definition": "用 AI 做出有趣或有冲击力的作品，展示过程与成品。",
+      "formula": "我用 AI {做了件离谱的事}，成品在最后。",
+      "fit": "作品有看点、过程可展示。",
+      "risk": "纯 AI 拼接或没有真人痕迹会被判低质。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-6aeb0abd000000000602c2bc",
+          "creator": "鲤哥builder"
+        },
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        }
+      ],
+      "distinct_creators": 4,
+      "evidence_count": 4,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "topic.comment-request",
+      "dimension": "topic",
+      "name": "评论区点名/答疑",
+      "definition": "把评论区点名最多的需求做成一期实测或答疑。",
+      "formula": "评论区点名的 {N} 个 {对象}，我全装了。",
+      "fit": "评论区确有高赞提名，且可实测。",
+      "risk": "没核实提名或实测敷衍，会辜负观众。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "package.number-title",
+      "dimension": "package",
+      "name": "数字型标题",
+      "definition": "用具体数字前置，把结果变得可感。",
+      "formula": "{数字}个{对象}，{结果}。",
+      "fit": "内容可量化、数字真实。",
+      "risk": "数字与内容不符就是标题党。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-7678352373328235802",
+          "creator": "姜胡说"
+        },
+        {
+          "teardown_id": "td-20261215-7713152448789896042",
+          "creator": "阿王加二"
+        },
+        {
+          "teardown_id": "td-20261215-bv1n84y1u7d7",
+          "creator": "老麦的工具库"
+        },
+        {
+          "teardown_id": "td-20261215-bv1vz4y1a7lt",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 4,
+      "evidence_count": 5,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "package.question-title",
+      "dimension": "package",
+      "name": "疑问型标题",
+      "definition": "用观众心里的问题做标题。",
+      "formula": "为什么你的{对象}总是{痛点}？",
+      "fit": "目标观众有同类困惑。",
+      "risk": "问题太宽泛，没有点击理由。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-bv16worbfesh",
+          "creator": "影视飓风"
+        }
+      ],
+      "distinct_creators": 1,
+      "evidence_count": 1,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "package.action-title",
+      "dimension": "package",
+      "name": "动作/经历型标题",
+      "definition": "用第一人称的经历和结果做标题。",
+      "formula": "我用{工具}做了{事}，{结果}。",
+      "fit": "有真实经历与可展示结果。",
+      "risk": "第一人称承诺必须兑现。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-6aec516a000000001501744d",
+          "creator": "Cyrus宇"
+        },
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        }
+      ],
+      "distinct_creators": 2,
+      "evidence_count": 2,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "package.counter-title",
+      "dimension": "package",
+      "name": "反常识型标题",
+      "definition": "用违反直觉的结论制造点击冲动。",
+      "formula": "{大多数人的做法}，难怪{坏结果}。",
+      "fit": "有反直觉干货与证据支撑。",
+      "risk": "为反常识而反常识，内容兑现不了。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-bv1n84y1u7d7",
+          "creator": "老麦的工具库"
+        },
+        {
+          "teardown_id": "td-20261215-bv1v4yebxerf",
+          "creator": "田同学Tino"
+        },
+        {
+          "teardown_id": "td-20261215-bv1vz4y1a7lt",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 3,
+      "evidence_count": 4,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "package.contrast-cover",
+      "dimension": "package",
+      "name": "对比型封面",
+      "definition": "封面左右或上下对比，冲突一眼可见。",
+      "formula": "【前】vs【后】或【贵】vs【便宜】左右分屏。",
+      "fit": "内容本身有对比结果。",
+      "risk": "元素超过 3 个就看不清，缩略图失效。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "package.result-cover",
+      "dimension": "package",
+      "name": "结果展示型封面",
+      "definition": "封面直接放最终效果或成品画面。",
+      "formula": "成品大图 + 一句{结果}。",
+      "fit": "结果可视觉化、够惊艳。",
+      "risk": "结果不够惊艳时点击率低。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-6aeb0abd000000000602c2bc",
+          "creator": "鲤哥builder"
+        },
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        },
+        {
+          "teardown_id": "td-20261215-bv1qmfqbuerd",
+          "creator": "豆芽AI笔记本"
+        }
+      ],
+      "distinct_creators": 5,
+      "evidence_count": 5,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "package.info-card",
+      "dimension": "package",
+      "name": "信息图型封面",
+      "definition": "封面用清单、榜单或对比表给信息增量。",
+      "formula": "≤8 字大字 + 3 行内要点或榜单。",
+      "fit": "清单、榜单、教程类内容。",
+      "risk": "字多缩略图看不清；别与标题重复。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "candidate",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-7713152448789896042",
+          "creator": "阿王加二"
+        },
+        {
+          "teardown_id": "td-20261215-bv1v4yebxerf",
+          "creator": "田同学Tino"
+        }
+      ],
+      "distinct_creators": 2,
+      "evidence_count": 2,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "package.persona-cover",
+      "dimension": "package",
+      "name": "人物表情型封面",
+      "definition": "真人人像 + 夸张表情 + 少量大字。",
+      "formula": "人物半身 + 情绪表情 + ≤6 字大字。",
+      "fit": "真人出镜、有情绪反应镜头。",
+      "risk": "没有真人素材时不要硬凹。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "interaction.binary-choice",
+      "dimension": "interaction",
+      "name": "二选一",
+      "definition": "抛出一个具体二选一，让观众发弹幕或评论选边。",
+      "formula": "如果是你，{A} 还是 {B}？",
+      "fit": "内容里存在真实取舍。",
+      "risk": "选项不成立或太弱，没人愿选。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "interaction.stance",
+      "dimension": "interaction",
+      "name": "站队争议",
+      "definition": "给出可讨论的鲜明立场，邀请反对意见；可控、不引战。",
+      "formula": "我的结论是{立场}，不同意的评论区见。",
+      "fit": "话题有真实争议且对事不对人。",
+      "risk": "引战、人身攻击或触碰敏感议题。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-6aec516a000000001501744d",
+          "creator": "Cyrus宇"
+        },
+        {
+          "teardown_id": "td-20261215-bv16worbfesh",
+          "creator": "影视飓风"
+        },
+        {
+          "teardown_id": "td-20261215-bv1v4yebxerf",
+          "creator": "田同学Tino"
+        },
+        {
+          "teardown_id": "td-20261215-bv1vz4y1a7lt",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 4,
+      "evidence_count": 4,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "interaction.correction",
+      "dimension": "interaction",
+      "name": "纠错挑战",
+      "definition": "邀请专业观众纠错补充，让评论区变成二次内容。",
+      "formula": "我有没有说错？懂行的来评论区纠错。",
+      "fit": "内容有专业门槛、观众里行家多。",
+      "risk": "表述不严谨被抓住，反而伤信任。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "interaction.comment-question",
+      "dimension": "interaction",
+      "name": "评论提问",
+      "definition": "结尾抛一个具体、好回答的问题引导评论。",
+      "formula": "你被{对象}坑过吗？评论区说说。",
+      "fit": "问题与观众自身经历相关。",
+      "risk": "问题太空泛（如「你怎么看」）没人答。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-69c0daee000000001f004a13",
+          "creator": "客林玩好物"
+        },
+        {
+          "teardown_id": "td-20261215-6aeb0abd000000000602c2bc",
+          "creator": "鲤哥builder"
+        },
+        {
+          "teardown_id": "td-20261215-bv1qmfqbuerd",
+          "creator": "豆芽AI笔记本"
+        }
+      ],
+      "distinct_creators": 3,
+      "evidence_count": 3,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "interaction.checklist-share",
+      "dimension": "interaction",
+      "name": "清单分享",
+      "definition": "提供可转发的清单、模板或提示词，给「转给需要的人」的理由。",
+      "formula": "截图保存这张清单，转给需要的朋友。",
+      "fit": "内容有直接可复用的清单或模板。",
+      "risk": "清单没有干货，转发动力不足。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "validated",
+      "status": "active",
+      "evidence": [
+        {
+          "teardown_id": "td-20261215-7669733815660596507",
+          "creator": "大师的AI小灶"
+        },
+        {
+          "teardown_id": "td-20261215-7707222307812019475",
+          "creator": "数字生命卡兹克"
+        },
+        {
+          "teardown_id": "td-20261215-7713152448789896042",
+          "creator": "阿王加二"
+        },
+        {
+          "teardown_id": "td-20261215-bv1n84y1u7d7",
+          "creator": "老麦的工具库"
+        },
+        {
+          "teardown_id": "td-20261215-bv1vz4y1a7lt",
+          "creator": "老麦的工具库"
+        }
+      ],
+      "distinct_creators": 4,
+      "evidence_count": 5,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "interaction.poll-danmaku",
+      "dimension": "interaction",
+      "name": "弹幕投票",
+      "definition": "在剧情或对比节点让观众发弹幕选边。",
+      "formula": "选 A 的弹幕 1，选 B 的弹幕 2。",
+      "fit": "内容中存在并列对比或分支选择。",
+      "risk": "引导太生硬或出现太晚。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "interaction.next-vote",
+      "dimension": "interaction",
+      "name": "下期投票",
+      "definition": "让观众投票决定下期测什么、做什么，同时收集选题。",
+      "formula": "下期测哪个？评论区投票，票最高的先来。",
+      "fit": "有多个候选且能持续产出。",
+      "risk": "承诺了不兑现，或投出来的做不了。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-14",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "craft.cast-consistency",
+      "dimension": "craft",
+      "name": "选角一致",
+      "definition": "同一角色全片固定同一位演员/同一形象，不按句换脸；用景别、裁切和推近制造镜头变化，而不是换人。",
+      "formula": "一个角色 = 一张固定脸 + N 种景别（中景/近景/特写）。",
+      "fit": "多人对话、职场短剧、带角色设定的 B-roll 或口播。",
+      "risk": "把不同演员/路人镜头混进同一角色，观众会以为人数变多（三人戏看成群像）；同一素材也需景别变化避免呆板。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-15",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "craft.steady-subtitle",
+      "dimension": "craft",
+      "name": "稳定字幕",
+      "definition": "字幕整句常亮、位置固定，不做逐句淡入淡出、位移或闪烁；换句直接硬切。",
+      "formula": "一句一屏，常亮不闪，不位移。",
+      "fit": "所有带口播/对白的字幕视频，尤其是高密度台词与信息画面。",
+      "risk": "逐句透明度/滑动动画叠加 B-roll 切换，会被看成页面文字闪烁，影响阅读与专业感。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-15",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "craft.voice-emotion",
+      "dimension": "craft",
+      "name": "情绪化配音",
+      "definition": "按角色基准音色叠加情绪参数（语速、音高、音量、停顿），让台词有起伏而不是一个腔调。",
+      "formula": "角色基准音色 × 情绪参数（语速±、音高±、音量±、停顿）。",
+      "fit": "多人对话、吐槽、反转、需要角色区分的短剧或口播。",
+      "risk": "全片平调会让非机器人角色也没感情；情绪过猛失真；AI 占位音必须如实标注，不能冒称真人。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-15",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "craft.sound-bed",
+      "dimension": "craft",
+      "name": "声音层次",
+      "definition": "人声为主，原创或已授权的 BGM 分段铺底并在人声下压低，关键动作/转场配短音效。",
+      "formula": "人声 0 dB + BGM 铺底并在人声下压低 + 转场/动作点 SFX。",
+      "fit": "4 分钟以上、或节奏偏平需要托底与段落感的视频。",
+      "risk": "BGM 盖住人声；使用未授权音乐/音效有版权风险；一直满音量会疲劳。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-15",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "craft.shot-rhythm",
+      "dimension": "craft",
+      "name": "镜头节奏",
+      "definition": "按情绪与信息节拍切镜；同一素材内用中景→近景→特写与缓推制造变化，避免一套广角平铺和每句从 0 帧重启。",
+      "formula": "每 2–4 句或情绪转折换景别/推拉；同角色素材连续播放不重启。",
+      "fit": "B-roll、脱口秀、教程、对话短剧。",
+      "risk": "频繁换不同素材会跳脸跳景；超过 8 秒画面无变化会发闷。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-15",
+      "review_by": "2027-01-14"
+    },
+    {
+      "id": "craft.reaction-beat",
+      "dimension": "craft",
+      "name": "反应拍与留白",
+      "definition": "关键台词/笑点后留 0.3–1 秒停顿或反应镜头/浮层强调，让反转与吐槽落地。",
+      "formula": "抛梗 → 停顿或反应（0.3–1s）→ 回击。",
+      "fit": "段子、吐槽、对话、反转类内容。",
+      "risk": "赶台词没有停顿会平；停顿过长会掉节奏。",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu",
+        "weixin"
+      ],
+      "confidence": "seed",
+      "status": "active",
+      "evidence": [],
+      "distinct_creators": 0,
+      "evidence_count": 0,
+      "created_at": "2026-12-15",
+      "review_by": "2027-01-14"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "viral-postmortem.v1",
+  "id": "pm-20261215-000",
+  "title": "示例视频标题：5个AI工具实测，3个别碰",
+  "avoid_in_title": ["旧品牌名", "栏目名 01"],
+  "video": {
+    "duration_sec": 60,
+    "hook_text": "先给结果：这5个AI工具里，3个能省时间，2个纯属添乱。",
+    "model_combo": "hook.result-first|structure.pasp|emotion.curiosity|topic.tool-roundup|package.number-title|interaction.comment-question",
+    "has_real_demo": true,
+    "has_human_presence": true,
+    "ai_voice": false,
+    "has_interaction_cta": true,
+    "has_pinned_comment": true
+  },
+  "account": {
+    "followers": 100,
+    "history_median_views": 800,
+    "notes": "账号基线示例；诊断时只信自己近 10 条的中位数。"
+  },
+  "platforms": {
+    "bilibili": {
+      "title": "示例视频标题：5个AI工具实测，3个别碰",
+      "url": "bilibili.com/video/BVxxxxxxxxxx",
+      "duration_sec": 60,
+      "views": 1200,
+      "likes": 60,
+      "comments": 8,
+      "shares": 6,
+      "favorites": 30,
+      "follows": 5,
+      "coins": 12,
+      "cover_ctr": 6.0,
+      "avg_view_ratio": 45.0,
+      "checked_at": "2026-12-15T20:00:00+08:00"
+    },
+    "douyin": {
+      "title": "示例视频标题：5个AI工具实测，3个别碰",
+      "duration_sec": 60,
+      "views": 1200,
+      "likes": 50,
+      "comments": 6,
+      "shares": 5,
+      "favorites": 24,
+      "follows": 4,
+      "cover_ctr": 5.0,
+      "avg_view_ratio": 35.0,
+      "two_sec_bounce": 38.0,
+      "three_sec_rate": 60.0,
+      "complete_rate": 22.0,
+      "avg_view_time_sec": 21.0,
+      "checked_at": "2026-12-15T20:00:00+08:00"
+    }
+  }
+}

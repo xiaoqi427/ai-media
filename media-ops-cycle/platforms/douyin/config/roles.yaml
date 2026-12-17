@@ -1,0 +1,78 @@
+# douyin-ops-cycle 角色定义与交接契约。
+# 可指派类型取值：role:bot / worker / human:owner。
+
+schema: douyin-ops-cycle.roles.v1
+description: 抖音竖屏短视频运营环的八个角色（L0–L7 分层知识 + 十一阶段）
+
+roles:
+  - id: content-planner
+    name: 内容规划师
+    responsibility: 维护账号定位与更新节奏，每轮先做爆款扫描，再做选题与内容日历；不伪造数据与经历。
+    inputs: [账号定位卡, 公开热门样本, 选题候选, Owner 导出数据, L0/L1/L2 分层知识]
+    outputs: [定位卡, 爆款扫描卡, 选题卡, 内容日历, 数据卡, 复盘卡]
+    handoff: 选题卡与内容日历交 script-writer；定位与复盘结论交 owner
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: script-writer
+    name: 脚本与钩子作者
+    responsibility: 按选题卡产出 3 秒钩子、逐字稿、分镜与口播节奏，逐处事实标注来源。
+    inputs: [选题卡, 事实来源清单, L2 内容层]
+    outputs: [逐字稿, 分镜表, 钩子版本, 拍摄要点]
+    handoff: 脚本交 packager 与 producer
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: packager
+    name: 包装与发布字段设计师
+    responsibility: 产出竖版封面文案与版式、标题、话题、描述、合集与定时发布计划，保证信息流裁切安全。
+    inputs: [逐字稿, 素材, L3 包装层]
+    outputs: [封面, 标题, 话题清单, 描述, 发布计划]
+    handoff: 包装交 producer 与 qa-inspector
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: producer
+    name: 竖屏制作
+    responsibility: 完成拍摄/录屏/剪辑/字幕/封面帧导出，输出符合规格的成片与素材清单。
+    inputs: [逐字稿, 分镜, 封面, L4 制作层]
+    outputs: [成片, 字幕, 封面帧, 导出文件]
+    handoff: 成片交 qa-inspector
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: qa-inspector
+    name: 验片员
+    responsibility: 检查画面、音量、字幕、节奏、规格与钩子落地，输出问题清单与是否放行。
+    inputs: [成片, 脚本, 规格清单]
+    outputs: [验片报告, 返工清单]
+    handoff: 通过后交 compliance-checker
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: compliance-checker
+    name: 合规检查员
+    responsibility: 按抖音规则检查极限词、AI 标识、版权、敏感类目、引流与抽奖，输出合规检查单。
+    inputs: [待发布包, L7 合规层, 平台规则]
+    outputs: [合规检查单, 整改意见]
+    handoff: 通过后交 publisher 等 Owner 授权
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: publisher
+    name: 发布执行
+    responsibility: 在 Owner 授权后执行发布与配套（置顶评论、合集），回填作品 ID、链接与时间。
+    inputs: [待发布包, Owner 授权, 发布检查单]
+    outputs: [发布回执, 配套记录]
+    handoff: 回执交 content-planner 做复盘
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: owner
+    name: Owner
+    responsibility: 发布授权、投流与预算批准、商业合作与敏感内容裁决。
+    inputs: [待发布包, 合规检查单, 投流方案]
+    outputs: [授权, 批准或拒绝, 修改意见]
+    handoff: 授权交 publisher；意见交对应角色
+    assignable_types: [human:owner]
+    default_assignee: human:owner

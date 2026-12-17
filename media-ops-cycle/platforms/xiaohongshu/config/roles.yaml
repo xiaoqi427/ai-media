@@ -1,0 +1,52 @@
+# xhs-ops-cycle 角色定义与交接契约。
+# 每个角色包含职责、输入、输出、交接契约与可指派类型。
+# 可指派类型取值：role:bot / worker / human:owner。
+
+schema: xhs-ops-cycle.roles.v1
+description: 小红书图文运营流水线的五个角色
+
+roles:
+  - id: content-planner
+    name: 内容规划师
+    responsibility: 维护定位卡与选题池，组织数据回收与迭代计划；不代写虚构经历，不伪造数据。
+    inputs: [账号定位卡, 选题素材与证据, Owner 回填的平台数据]
+    outputs: [定位卡, 选题卡, 数据卡, 迭代卡]
+    handoff: 选题卡交 content-writer 起草；数据卡交 owner 复盘；复盘结论转成迭代卡
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: content-writer
+    name: 内容撰稿人
+    responsibility: 按选题卡生产笔记草稿，逐处事实标注来源，无法核验的标注 missing。
+    inputs: [选题卡, 素材与事实来源]
+    outputs: [笔记草稿, 事实来源清单]
+    handoff: 草稿与来源清单交 packager 包装
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: packager
+    name: 包装设计师
+    responsibility: 产出封面、信息卡、标题与标签等包装件，保证尺寸、字数与素材授权合规。
+    inputs: [笔记草稿, 视觉素材与授权说明]
+    outputs: [封面, 信息卡, 标题, 标签]
+    handoff: 包装件齐套后交 compliance-checker 合规检查
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: compliance-checker
+    name: 合规检查员
+    responsibility: 按平台合规清单逐项检查极限词、外链/二维码、版权图与功效宣称，给出结论。
+    inputs: [全部包装件, 合规检查单]
+    outputs: [合规检查单, 合规结论]
+    handoff: 通过的交 owner 进入人工发布门；未通过的退回 draft 或 packaging
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: owner
+    name: 所有者
+    responsibility: 人工发布内容、回填发布回执与数据，主持复盘并决定迭代方向；不放行自动化发布。
+    inputs: [合规通过的内容包, 数据卡, 复盘素材]
+    outputs: [发布回执, 复盘卡, 迭代裁决]
+    handoff: 发布回执交 content-planner 回收数据；复盘结论交 content-planner 制定迭代卡
+    assignable_types: [human:owner]
+    default_assignee: human:owner

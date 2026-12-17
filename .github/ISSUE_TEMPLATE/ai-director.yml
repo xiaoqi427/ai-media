@@ -1,0 +1,28 @@
+name: "AI 任务 · AI导演"
+description: "修改 ai-director/（AI 导演、动作喜剧、配音表演、成片自审评分卡、director_review.py）（自动带 流程:已计划 + 分类:AI导演；涉及多块请再补其它 分类 标签）"
+title: "[AI导演] "
+labels: ["流程:已计划", "分类:AI导演"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 要改什么
+      description: 写具体：改哪个文件、哪几条、从什么改成什么。
+      placeholder: "例：ai-director/references/04-review-and-gates.md 补一条审片门槛；scripts/director_review.py 修某条判断。"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 怎样算做完（改哪些文件、跑什么自检、达到什么结果）。
+      placeholder: "例：改 1 个文件；media-ops-cycle/scripts/selftest.py 全过（含 ai-director 自检）；audit_leakage 0 风险；evolution/selftest.py 全过。"
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: 约束与备注（可选）
+      description: 不能动的地方、参考资料、风格要求等。
+    validations:
+      required: false

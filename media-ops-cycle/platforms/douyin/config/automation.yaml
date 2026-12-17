@@ -1,0 +1,41 @@
+version: 1
+platform: douyin
+
+stages:
+  prep:
+    vertical: auto
+    covers: auto
+    publish_plan: auto
+  browser:
+    upload: semi
+    title: semi
+    description: semi
+    topics: semi
+    ai_declaration: manual
+    cover_upload: manual
+    qa: manual
+  publish:
+    final_submit: owner
+  promotion:
+    dou_plus: owner
+    xingtu: owner
+
+gates:
+  format:
+    mode: auto
+  compliance:
+    mode: auto
+    requires:
+      - ai_declaration
+      - copyright_check
+  promotion:
+    mode: manual
+    assignee: "human:owner"
+  publish:
+    mode: manual
+    assignee: "human:owner"
+
+cadence:
+  posts_per_week: 2-3
+  review_hours: [24, 72, 168]
+  owner_response_hours: 24

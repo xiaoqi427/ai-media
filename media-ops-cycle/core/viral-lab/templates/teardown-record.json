@@ -1,0 +1,67 @@
+{
+  "schema_version": "viral-teardown.v1",
+  "teardown_id": "td-20261214-001",
+  "platform": "bilibili",
+  "ref": "BVxxxxxxxxxx",
+  "title": "示例：3 个设置让导出快一倍",
+  "creator": "示例创作者",
+  "published_at": "2026-12-14",
+  "duration_sec": 245,
+  "stats": {
+    "view": 120000,
+    "like": 8000,
+    "coin": 2400,
+    "favorite": 5200,
+    "reply": 380,
+    "danmaku": 620
+  },
+  "layers": {
+    "hook": [
+      "hook.result-first"
+    ],
+    "structure": [
+      "structure.listicle",
+      "structure.test-compare"
+    ],
+    "emotion": [
+      "emotion.curiosity"
+    ],
+    "topic": [
+      "topic.tool-roundup"
+    ],
+    "package": [
+      "package.number-title"
+    ],
+    "interaction": [
+      "interaction.binary-choice"
+    ],
+    "craft": [
+      "craft.steady-subtitle",
+      "craft.cast-consistency"
+    ]
+  },
+  "insights": {
+    "first_3s": "0:00 直接展示渲染前后对比画面，无片头。",
+    "first_30s": "0:03 给出三个设置的总览与承诺，0:15 承诺照做即可复现。",
+    "timeline": [
+      "00:00 成品对比开场",
+      "00:20 设置一",
+      "01:10 设置二",
+      "02:10 设置三",
+      "03:20 总结与适用边界"
+    ],
+    "peak_points": [
+      "00:05 导出耗时对比数字",
+      "01:30 翻车画面",
+      "02:40 一键照做的清单卡"
+    ],
+    "reusable": [
+      "用「结果对比画面」直接开场，0 片头",
+      "每个设置给可复制参数 + 实测前后耗时"
+    ],
+    "not_reusable": [
+      "示例中的具体软件版本需按本账号实测替换"
+    ],
+    "evidence_note": "模板示例：填入真实拆解时，必须替换为公开只读接口或人工读到的真实数据。"
+  }
+}

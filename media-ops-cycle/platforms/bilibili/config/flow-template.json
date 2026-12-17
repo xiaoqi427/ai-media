@@ -1,0 +1,341 @@
+{
+  "schema": "bili-ops-cycle.flow-template.v1",
+  "flow": "bili-ops-cycle",
+  "name": "B站专业运营环：分层知识 + 十一阶段流水线 + 账号增长外环",
+  "version": "3.0.0",
+  "platform": "bilibili",
+  "description": "L0–L9 分层知识库支撑十一阶段单条视频流水线；外层用账号体检、内容日历、周/月复盘驱动账号增长；直播作为可选支线。",
+  "board_match": {
+    "workTypes": [
+      "内容创作"
+    ],
+    "patterns": [
+      "B站",
+      "bilibili",
+      "视频制作",
+      "成片",
+      "花生AI",
+      "hs CLI",
+      "爆款",
+      "bili",
+      "账号运营",
+      "内容日历",
+      "直播运营"
+    ]
+  },
+  "layers": [
+    {
+      "id": "L0-platform",
+      "title": "平台认知",
+      "file": "references/00-platform.md",
+      "covers": "第 1 章：推荐链路、平台文化、分区、会员等级、投稿类型"
+    },
+    {
+      "id": "L1-account",
+      "title": "账号战略",
+      "file": "references/01-account.md",
+      "covers": "第 2 章前半、第 8 章账号部分：人设三问、用户名、定位卡、生命周期、团队与矩阵"
+    },
+    {
+      "id": "L2-content",
+      "title": "选题与内容",
+      "file": "references/02-content.md",
+      "covers": "第 2 章选题/创作、第 8 章爆款痛点：两大需求、核心观点、分享理由、前 10 秒"
+    },
+    {
+      "id": "L3-packaging",
+      "title": "包装与投稿",
+      "file": "references/03-packaging.md",
+      "covers": "第 2 章投稿信息：封面、标题、分区、标签、简介、定时发布"
+    },
+    {
+      "id": "L4-production",
+      "title": "制作与剪辑",
+      "file": "references/04-production.md",
+      "covers": "第 4–5 章：设备、录音、灯光、稳定、必剪/剪映、AI 制作栈"
+    },
+    {
+      "id": "L5-operations",
+      "title": "发布与粉丝运营",
+      "file": "references/05-operations.md",
+      "covers": "第 6 章：视频跳转、合集、分P、5 类弹幕、一键三连、联合投稿、跨平台"
+    },
+    {
+      "id": "L6-live",
+      "title": "直播（可选）",
+      "file": "references/06-live.md",
+      "covers": "第 7 章：开通、设备、设置、分区、技巧、玩法"
+    },
+    {
+      "id": "L7-growth",
+      "title": "增长与商业化",
+      "file": "references/07-growth.md",
+      "covers": "第 8 章、第 3 章收益：生命周期、分发、团队、矩阵、竖版、黄金时间、商业化"
+    },
+    {
+      "id": "L8-data",
+      "title": "数据与复盘",
+      "file": "references/08-data.md",
+      "covers": "第 3 章：创作中心、数据中心、粉丝/互动/收益管理、漏斗诊断"
+    },
+    {
+      "id": "L9-ai-automation",
+      "title": "AI 自动化",
+      "file": "references/09-ai-automation.md",
+      "covers": "全流程 AI 化执行层：提示词契约、工具栈、自动化、风控、发布授权"
+    }
+  ],
+  "subflows": [
+    {
+      "id": "account-cycle",
+      "title": "账号增长外环",
+      "cadence": "每周/每月",
+      "stages": [
+        "account-audit",
+        "strategy",
+        "calendar",
+        "publish",
+        "community",
+        "data-review",
+        "strategy-update"
+      ],
+      "roles": [
+        "content-planner",
+        "publisher",
+        "owner"
+      ],
+      "note": "不替代单条视频十一阶段；用于账号体检、内容日历、周复盘与月度策略更新。"
+    },
+    {
+      "id": "live-cycle",
+      "title": "直播支线（可选）",
+      "cadence": "按需",
+      "stages": [
+        "live-plan",
+        "live-run",
+        "live-retro"
+      ],
+      "roles": [
+        "content-planner",
+        "publisher",
+        "owner"
+      ],
+      "note": "视频引擎稳定前不默认开播；开播需单独排期与 Owner 授权。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "positioning",
+      "title": "定位/账号校验",
+      "role": "content-planner",
+      "entry": [
+        "工作项已创建且 platform 为 bilibili",
+        "账号体检卡与定位卡模板可用",
+        "L1 账号战略层可读"
+      ],
+      "exit": [
+        "定位卡、账号体检卡（人设三问/用户名/内容支柱/生命周期/产能）写入 outputs",
+        "format 门通过"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "trend-scan",
+      "title": "爆款扫描与方法论更新",
+      "role": "content-planner",
+      "entry": [
+        "定位卡已通过",
+        "公开只读热门榜可访问",
+        "L0 平台认知层与 L2 选题层可读"
+      ],
+      "exit": [
+        "hot-scan.md 含 ≥5 条同赛道爆款拆解、共性规律、方法论增量与 3–5 个候选选题",
+        "平台文化、分区与账号定位适配结论已记录",
+        "方法论增量已判定并追加到 viral-playbook 增量日志（无增量记 none）"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "topic",
+      "title": "选题",
+      "role": "content-planner",
+      "entry": [
+        "爆款扫描卡已通过",
+        "素材与历史工作项可读",
+        "选题评分脚本可用"
+      ],
+      "exit": [
+        "选题卡含两大需求（实用/情绪）、核心观点、分享触发点",
+        "选题卡含价值点、读者与证据需求",
+        "选题卡引用当轮爆款扫描结论",
+        "已完成历史去重"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "draft",
+      "title": "成稿包",
+      "role": "script-writer",
+      "entry": [
+        "选题卡通过",
+        "事实来源清单就绪",
+        "L2 内容层与 viral-playbook 可读"
+      ],
+      "exit": [
+        "定稿标题、逐字稿、分镜、简介、置顶评论、合集规划齐套",
+        "前 10 秒钩子、30 秒价值承诺、拍摄要点、剪辑节奏写入成稿包",
+        "配音分段稿按 TTS 规则切分"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "packaging",
+      "title": "包装",
+      "role": "packager",
+      "entry": [
+        "成稿包通过",
+        "封面文案与素材授权说明可用",
+        "L3 包装层与 platform-spec 可读"
+      ],
+      "exit": [
+        "封面文案与版式、标题/分区/标签终稿、打码清单、素材清单齐套",
+        "定时发布时段与发布后 1 小时动作已写入 publish 计划",
+        "简介含章节、素材/AI/商业标注"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "produce",
+      "title": "制作",
+      "role": "producer",
+      "entry": [
+        "成稿包与配音稿通过",
+        "hs 登录态可用",
+        "L4 制作层与 production-contract 可读"
+      ],
+      "exit": [
+        "hs 项目号、报价、成片文件、账单写入 outputs",
+        "实扣不超过报价",
+        "AI 制作栈、素材授权、成本与账单写入 production"
+      ],
+      "gate": {
+        "name": "spend",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "qa",
+      "title": "验片",
+      "role": "qa-inspector",
+      "entry": [
+        "成片文件已导出",
+        "L4 质量门与 L5 运营层可读"
+      ],
+      "exit": [
+        "规格 1920x1080/时长/音量过检",
+        "抽帧与字幕核对、成本核对记录",
+        "5 类弹幕触发点、一键三连引导、互动点已核对"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "compliance",
+      "title": "合规终检",
+      "role": "compliance-checker",
+      "entry": [
+        "成片与发布字段齐套",
+        "检查单可用",
+        "L9 风控与社区公约可读"
+      ],
+      "exit": [
+        "极限词、版权、第三方打码、AI 声明逐项通过",
+        "直播/带货/抽奖/联合投稿/跨平台引流按需检查",
+        "合规结论写入 outputs"
+      ],
+      "gate": {
+        "name": "compliance",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "publish-gate",
+      "title": "发布授权门",
+      "role": "owner",
+      "entry": [
+        "合规通过且 status 为 ready-for-publish",
+        "投稿字段预览已出具"
+      ],
+      "exit": [
+        "Owner 明确授权记录（时间与一句话）"
+      ],
+      "gate": {
+        "name": "publish",
+        "mode": "manual",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "publish",
+      "title": "投稿与配套",
+      "role": "publisher",
+      "entry": [
+        "Owner 授权记录已回填",
+        "L5 运营层与 community-ops 模板可读"
+      ],
+      "exit": [
+        "bvid 与审核状态写入 publish",
+        "合集、分P（如适用）、联合投稿、跨平台分发、置顶评论完成或保留待办"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "retro",
+      "title": "数据回收与复盘",
+      "role": "content-planner",
+      "entry": [
+        "bvid 已回填",
+        "公开只读数据或 Owner 导出可用",
+        "L8 数据层与 retro 模板可读"
+      ],
+      "exit": [
+        "数据卡、复盘卡、迭代卡含结论与下一轮假设",
+        "数据漏斗、账号生命周期、分发/矩阵/黄金发布时间结论与下一轮假设"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    }
+  ]
+}

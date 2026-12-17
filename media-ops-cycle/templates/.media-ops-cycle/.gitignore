@@ -1,0 +1,14 @@
+# @author xiaoqi427
+# 敏感凭据与本地执行态严禁入库
+*
+
+# 允许保留的基础结构与样例文件
+!.gitignore
+!config.example.yaml
+!README.md
+!credentials/
+!credentials/.gitkeep
+!sessions/
+!sessions/.gitkeep
+!logs/
+!logs/.gitkeep

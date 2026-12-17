@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+
+# 本地个人 skill / 草稿：不同步到 GitHub（AI 的本地 skill 放在 bot 自己的 skills/ 目录）
+local-skills/

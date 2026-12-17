@@ -1,0 +1,53 @@
+{
+  "account": "AI 效率工具实测",
+  "candidates": [
+    {
+      "title": "我用 AI 把周报从 2 小时压到 10 分钟：3 个可复制步骤",
+      "audience": "每周要写周报的职场人",
+      "pain": "周报耗时长、内容空、不知道写什么",
+      "promise_text": "10 分钟完成一版可交付周报",
+      "evidence_note": "录屏实测 + 前后耗时对比 + 模板",
+      "viewpoint_text": "多数人缺的不是写作工具，而是固定的信息收集模板",
+      "share_note": "可直接复制的提示词和周报模板",
+      "need": 5,
+      "promise": 5,
+      "evidence": 4,
+      "viewpoint": 4,
+      "share": 5,
+      "competition": 3,
+      "effort": 2
+    },
+    {
+      "title": "别再乱买 AI 课了：先检查这 5 个免费功能",
+      "audience": "想学 AI 但预算有限的新手",
+      "pain": "课程太多、怕被割韭菜、不知道从哪开始",
+      "promise_text": "用 5 个免费功能搭出第一条工作流",
+      "evidence_note": "逐项演示 + 免费额度截图 + 替代方案",
+      "viewpoint_text": "新手第一步不是买课，而是把已有工具的免费能力用满",
+      "share_note": "避坑清单和免费工具对照表",
+      "need": 5,
+      "promise": 4,
+      "evidence": 4,
+      "viewpoint": 5,
+      "share": 5,
+      "competition": 4,
+      "effort": 2
+    },
+    {
+      "title": "AI 生成的会议纪要总不能用？问题出在录音前 30 秒",
+      "audience": "经常开会的项目成员",
+      "pain": "纪要漏项、格式乱、会后还要重听录音",
+      "promise_text": "用一段开场模板让纪要可用率明显提升",
+      "evidence_note": "同一段会议两种录法对比 + 纪要样本",
+      "viewpoint_text": "纪要质量的上限在录音前就决定了，不在总结模型",
+      "share_note": "会议开场模板和检查清单",
+      "need": 4,
+      "promise": 4,
+      "evidence": 4,
+      "viewpoint": 5,
+      "share": 4,
+      "competition": 3,
+      "effort": 3
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "xhs-ops-cycle.flow-template.v1",
+  "flow": "xhs-ops-cycle",
+  "name": "小红书图文运营环",
+  "version": "1.1.0",
+  "platform": "xiaohongshu",
+  "description": "九阶段流程模板：定位、选题、生产、包装、合规、人工发布门、数据回收、复盘、迭代",
+  "board_match": {
+    "workTypes": [
+      "内容创作"
+    ],
+    "patterns": [
+      "小红书",
+      "图文笔记",
+      "xhs"
+    ]
+  },
+  "stages": [
+    {
+      "id": "positioning",
+      "title": "定位/账号校验",
+      "role": "content-planner",
+      "entry": [
+        "工作项已创建且 platform 为 xiaohongshu",
+        "定位卡模板可用"
+      ],
+      "exit": [
+        "定位卡与账号校验记录写入 outputs",
+        "format 门通过"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "topic",
+      "title": "选题",
+      "role": "content-planner",
+      "entry": [
+        "定位卡已通过定位阶段",
+        "素材与历史工作项可读"
+      ],
+      "exit": [
+        "选题卡含价值点、目标读者与证据需求",
+        "已完成历史去重"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "draft",
+      "title": "生产",
+      "role": "content-writer",
+      "entry": [
+        "选题卡通过 format 门",
+        "事实与素材来源清单就绪"
+      ],
+      "exit": [
+        "笔记草稿达到平台结构与字数要求",
+        "每处事实标注来源或 missing"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "packaging",
+      "title": "包装",
+      "role": "packager",
+      "entry": [
+        "草稿通过 format 门",
+        "视觉素材与授权说明可用"
+      ],
+      "exit": [
+        "封面 1080×1440、信息卡、标题候选≥5、钩子候选≥2 齐套",
+        "质量评审七维均≥3 且平均≥4.0"
+      ],
+      "gate": {
+        "name": "quality",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "compliance",
+      "title": "合规检查",
+      "role": "compliance-checker",
+      "entry": [
+        "全部包装件齐套",
+        "合规检查单可用"
+      ],
+      "exit": [
+        "极限词、外链/二维码、版权图、功效宣称逐项通过",
+        "合规结论写入 outputs"
+      ],
+      "gate": {
+        "name": "compliance",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "publish-gate",
+      "title": "人工发布门",
+      "role": "owner",
+      "entry": [
+        "合规门通过且 status 为 ready-for-publish",
+        "Owner 已确认最终版本"
+      ],
+      "exit": [
+        "Owner 在平台官方入口人工发布",
+        "发布回执（时间、内容编号、截图相对路径）写入 outputs"
+      ],
+      "gate": {
+        "name": "publish",
+        "mode": "manual",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "data",
+      "title": "数据回收",
+      "role": "content-planner",
+      "entry": [
+        "发布回执已回填",
+        "Owner 提供手工导出或截图数据"
+      ],
+      "exit": [
+        "数据卡记录各指标与采样窗口",
+        "缺失项标注 missing 与原因"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "retro",
+      "title": "复盘",
+      "role": "owner",
+      "entry": [
+        "数据卡已完成（或明确标注缺失）",
+        "选题卡与合规记录可读"
+      ],
+      "exit": [
+        "复盘卡含结论、证据与下一轮假设",
+        "置信度与样本限制已写明"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    },
+    {
+      "id": "iterate",
+      "title": "迭代",
+      "role": "content-planner",
+      "entry": [
+        "复盘卡已产出",
+        "选题池可更新"
+      ],
+      "exit": [
+        "迭代卡含动作、负责人与验证指标",
+        "工作项归档或进入下一轮"
+      ],
+      "gate": {
+        "name": "format",
+        "mode": "auto",
+        "on_fail": "block"
+      }
+    }
+  ]
+}

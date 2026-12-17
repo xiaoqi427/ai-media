@@ -1,0 +1,48 @@
+{
+  "platform": "weixin",
+  "form": "article",
+  "item": "",
+  "account": "",
+  "created_at": "",
+  "status": "draft",
+  "title": "",
+  "digest": "",
+  "body_file": "",
+  "cover": {
+    "wide": "",
+    "square": ""
+  },
+  "stats": {
+    "chars": 0,
+    "paragraphs": 0,
+    "headings": 0,
+    "images": 0
+  },
+  "declarations": {
+    "original": false,
+    "repost": false,
+    "ai_generated": false,
+    "commercial": false
+  },
+  "gates": {
+    "format": "fail",
+    "compliance": "pending",
+    "promotion": "not-applicable",
+    "publish": "owner"
+  },
+  "authorization": {
+    "authorized_by": "",
+    "authorized_at": ""
+  },
+  "checks": [],
+  "warnings": [],
+  "commands": {
+    "preview": "",
+    "publish": ""
+  },
+  "receipt": {
+    "url": "",
+    "published_at": "",
+    "read_count": 0
+  }
+}

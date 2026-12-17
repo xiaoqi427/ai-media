@@ -1,0 +1,78 @@
+# weixin-ops-cycle 角色定义与交接契约。
+# 可指派类型取值：role:bot / worker / human:owner。
+
+schema: weixin-ops-cycle.roles.v1
+description: 微信视频号与公众号双线运营环的八个角色（十一阶段）
+
+roles:
+  - id: content-planner
+    name: 内容规划师
+    responsibility: 维护视频号与公众号定位、账号矩阵与更新节奏；每轮先做爆款与搜一搜扫描，再做选题与日历；不伪造数据与经历。
+    inputs: [双账号定位卡, 公开样本, 搜一搜需求, Owner 导出数据]
+    outputs: [定位卡, 爆款扫描卡, 选题卡, 内容日历, 复盘卡]
+    handoff: 选题卡与日历交 script-writer；定位与复盘结论交 owner
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: script-writer
+    name: 脚本与图文作者
+    responsibility: 按选题卡产出视频号 3 秒钩子、逐字稿、分镜，或公众号提纲、小标题、证据与 CTA；逐处事实标注来源。
+    inputs: [选题卡, 事实来源清单, 双线内容规范]
+    outputs: [逐字稿, 分镜表, 图文提纲, 证据清单]
+    handoff: 脚本交 packager 与 producer；提纲交 producer 写正文
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: packager
+    name: 包装与发布字段设计师
+    responsibility: 产出视频号短标题、描述、话题、三版封面，或公众号标题、摘要、首图、小图与排版规范。
+    inputs: [逐字稿, 提纲, 素材, 平台规格]
+    outputs: [封面, 短标题, 描述, 话题, 文章标题, 摘要, 排版规范]
+    handoff: 包装交 producer 与 qa-inspector
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: producer
+    name: 双线制作
+    responsibility: 完成视频拍摄/录屏/剪辑/字幕/封面帧导出，或公众号正文、配图、排版与手机预览。
+    inputs: [逐字稿, 分镜, 提纲, 封面, 制作规范]
+    outputs: [成片, 字幕, 封面帧, 图文正文, 配图, 预览]
+    handoff: 成片与图文交 qa-inspector
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: qa-inspector
+    name: 验片与预览员
+    responsibility: 检查画面、音量、字幕、节奏、规格，或手机端标题、摘要、排版、图片、链接与预览效果，输出问题清单。
+    inputs: [成片, 图文预览, 规格清单]
+    outputs: [验片报告, 预览报告, 返工清单]
+    handoff: 通过后交 compliance-checker
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: compliance-checker
+    name: 合规检查员
+    responsibility: 按微信规则检查 AI 声明、原创、转载、广告、版权、敏感类目、诱导分享与引流，输出合规检查单。
+    inputs: [待发布包, 平台规则, 授权材料]
+    outputs: [合规检查单, 整改意见]
+    handoff: 通过后交 publisher 等 Owner 授权
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: publisher
+    name: 发布执行
+    responsibility: 在 Owner 授权后执行视频号发布或公众号群发与配套动作，回填作品 ID、文章链接、时间与审核状态。
+    inputs: [待发布包, Owner 授权, 发布检查单]
+    outputs: [发布回执, 配套记录]
+    handoff: 回执交 content-planner 做复盘
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: owner
+    name: Owner
+    responsibility: 发布授权、加热与投流预算批准、互选/带货/广告合作裁决、敏感内容裁决。
+    inputs: [待发布包, 合规检查单, 投放或合作方案]
+    outputs: [授权, 批准或拒绝, 修改意见]
+    handoff: 授权交 publisher；意见交对应角色
+    assignable_types: [human:owner]
+    default_assignee: human:owner

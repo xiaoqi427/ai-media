@@ -1,0 +1,67 @@
+# @author xiaoqi427
+# media-ops-cycle 运行时个性化配置样例模板
+# 拷贝本文件为 config.yaml，并根据本地环境填写个性化与品牌配置。
+# 注意：严禁在此填写明文密钥或外部链接；敏感凭据请放在 credentials/ 隔离目录。
+
+profile:
+  brand_name: "你的品牌名"
+  author_alias: "your-author"
+  signature: "一句话说清你是谁、更新什么、凭什么信你"
+  topics:
+    - "AI效率工具"
+    - "工作流提效"
+    - "大模型实测"
+    - "硬核工具"
+
+platforms:
+  bilibili:
+    account_name: "你的账号名"
+    zone: "人工智能"
+    tid: 231
+    tags:
+      - "人工智能"
+      - "AI工具"
+      - "生产力工具"
+      - "办公效率"
+      - "软件实测"
+    ai_declare: "含AI生成内容"
+
+  douyin:
+    account_name: "你的账号名"
+    topics:
+      - "ai"
+      - "人工智能"
+      - "生产力工具"
+      - "实用工具"
+      - "办公神器"
+    ai_declare: "内容由AI生成"
+
+  xiaohongshu:
+    account_name: "你的账号名"
+    category: "科技数码"
+    tags:
+      - "AI工具"
+      - "生产力提升"
+      - "小红书成长"
+    ai_declare: "含AI生成内容"
+
+  weixin:
+    channels_name: "你的账号名"
+    official_account_name: "你的账号名"
+    topics:
+      - "AI工具"
+      - "效率提升"
+      - "深度评测"
+    ai_declare: "含AI生成内容"
+
+toolchain:
+  ffmpeg_cmd: "ffmpeg"
+  ffprobe_cmd: "ffprobe"
+  node_cmd: "node"
+  python_cmd: "python3"
+  playwright_module: ""
+
+compliance:
+  strict_mode: true
+  block_external_links: true
+  auto_audit_on_publish: true

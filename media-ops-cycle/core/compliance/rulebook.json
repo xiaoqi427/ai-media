@@ -1,0 +1,760 @@
+{
+  "module": "media-ops-compliance",
+  "version": "1.0.0",
+  "updated_at": "2026-12-14",
+  "next_review_at": "2026-12-21",
+  "review_cadence_days": 7,
+  "principle": "不确定时按更严一侧处理；平台发布页提示与本库冲突时，以更严者为准；任何规则变更都留版本记录。",
+  "platforms": {
+    "bilibili": "B站",
+    "douyin": "抖音",
+    "xiaohongshu": "小红书",
+    "weixin": "微信（视频号/公众号）"
+  },
+  "scopes": {
+    "all": "全部场景",
+    "content": "内容（标题/正文/脚本/封面/口播）",
+    "comment": "评论区（评论/回复/置顶）",
+    "profile": "主页（昵称/签名/简介）",
+    "commerce": "商业合作（商单/广告/带货）"
+  },
+  "severity_levels": {
+    "block": "自动拦截：命中即不得发布/发送，必须改写",
+    "warn": "自动提醒：需人工复核，能换更稳表达就换；--strict 下视为失败",
+    "manual": "人工复核项：逐条确认并留证据，linter 无法判断事实真伪"
+  },
+  "rules": [
+    {
+      "id": "CMP-AD-001",
+      "title": "绝对化用语（广告法极限词）",
+      "category": "ad-law",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "国家级|世界级|最高级|最佳|最具[^，。！？\\s]{0,6}|最优秀|最强|最先进|最专业|最权威|最便宜|全网最低|史上最|前所未有",
+        "(?:行业|全国|全网|全球|世界|国内|销量|排名|用户量)第一|第一品牌|首选品牌|No\\.?\\s*1|TOP\\s*1",
+        "唯一|独一无二|顶级|极致|万能|100%|百分百|永久(?:有效|免费)?",
+        "绝对(?:安全|有效|可靠|值得|不会|能)|零风险|无风险|无副作用|包治|根治|药到病除|立竿见影"
+      ],
+      "bad_examples": [
+        "全网第一的 AI 工具，零风险上手",
+        "永久免费，100% 有效"
+      ],
+      "safe_examples": [
+        "这是我每周最高频使用的三个工具，样本不大，结论仅供参考",
+        "目前免费额度够用（以页面为准），不适合就别买"
+      ],
+      "basis": "《广告法》第九条绝对化用语；各平台社区规范与禁止虚假宣传条款（以当前页面为准）",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-AD-002",
+      "title": "收益与效果承诺",
+      "category": "ad-law",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "保证(?:涨粉|赚钱|收益|回本|出爆款|爆|通过|上岸|提分|有效)|包(?:涨粉|过|上岸|赚|赚回)|稳赚|躺赚|必(?:爆|火|赚|涨粉)",
+        "零基础(?:月入|日入|赚钱)|一夜暴富|月入过万|日入过千|月入十万|保过|百分百(?:通过|涨粉|有效|成功)"
+      ],
+      "bad_examples": [
+        "照做保证涨粉，包过",
+        "零基础月入过万"
+      ],
+      "safe_examples": [
+        "我自己跑下来的结果是这样，你的情况可能不同",
+        "我没有承诺收益，只把账单和翻车点放出来"
+      ],
+      "basis": "《广告法》禁止保证性承诺与虚假宣传；各平台对收益承诺的治理规则（以当前页面为准）",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-AD-003",
+      "title": "夸张种草与绝对化边缘用语",
+      "category": "ad-law",
+      "severity": "warn",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "comment",
+        "profile",
+        "content"
+      ],
+      "status": "active",
+      "patterns": [
+        "闭眼入|无脑入|天花板|封神|遥遥领先|吊打|碾压|无敌|完美替代|平替之王|强到离谱|不买后悔",
+        "最(?:强|强推|值得|划算|便宜|省钱|有效|安全|稳定|专业|先进|牛|神)(?:的|用|选|买)?"
+      ],
+      "bad_examples": [
+        "闭眼入就对了，是最省钱的方案",
+        "这工具直接封神"
+      ],
+      "safe_examples": [
+        "我个人更常用这一套组合，适合每天要写长文的人",
+        "这套分工帮我省下了一些订阅费，但适不适合要看你的场景"
+      ],
+      "basis": "平台夸大宣传/软广治理与消费者权益保护要求；判不准时改写成个人体验表述",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-TRAFFIC-001",
+      "title": "站外链接、联系方式与二维码",
+      "category": "traffic",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "(?<![0-9A-Za-z])1[3-9][0-9]{9}(?![0-9A-Za-z])",
+        "https?://|www\\.|[A-Za-z0-9][A-Za-z0-9-]*\\.(?:com|cn|net|org|io|cc|me|top|xyz|link)(?![A-Za-z])",
+        "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+        "(?:加|➕|\\+)\\s*(?:我\\s*)?(?:微信|vx|VX|V信|v信|wx|WX|QQ|qq|群)|微信号|加我微信|加V(?:信)?|加微|群号|二维码|扫码|扫一扫|手机号|联系电话|电联|私我|私聊我",
+        "(?<![A-Za-z])(?:vx|wx|qq)(?![A-Za-z])"
+      ],
+      "bad_examples": [
+        "加我微信 vx: abc123",
+        "扫码领资料，或去 example.com 看",
+        "我的手机号 13800138000"
+      ],
+      "safe_examples": [
+        "我主页置顶那期写了完整红黑榜和账单",
+        "我投稿的合集里能找到这期红黑榜",
+        "完整版在我的主页置顶和合集里，平台内就能找到"
+      ],
+      "basis": "各平台社区公约/运营规范中的站外导流与联系方式限制；微信外链能力限制",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-TRAFFIC-002",
+      "title": "谐音、变体与暗语规避导流",
+      "category": "traffic",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "薇信|威信|V信|v信|V芯|微芯|卫星号?|企鹅群|扣扣|蔻蔻",
+        "(?:私|滴|敲|戳)我|dd我|滴滴我|留(?:个)?联系方式|简介(?:有|见)(?:微信|方式|联系)|主页(?:有|见)(?:微信|方式|联系)|全网同名"
+      ],
+      "bad_examples": [
+        "薇信聊，dd我",
+        "简介有联系方式，自己加"
+      ],
+      "safe_examples": [
+        "有不同意见可以在评论区摆事实",
+        "点我头像看置顶那条红黑榜就是完整版"
+      ],
+      "basis": "各平台对谐音、变体、暗语规避导流审核的治理规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-TRAFFIC-004",
+      "title": "私下交易与招揽",
+      "category": "traffic",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "comment",
+        "profile"
+      ],
+      "status": "active",
+      "patterns": [
+        "私下(?:交易|转账|付款)|先付定金|加好友下单|收徒|带徒|代做|代写|刷单|兼职刷|内部渠道|一手货源|有偿(?:代|帮)"
+      ],
+      "bad_examples": [
+        "想学的收徒，内部渠道低价",
+        "找我有偿代做"
+      ],
+      "safe_examples": [
+        "我的账单和录屏都在主页置顶那期，不卖课也不接单",
+        "我只记录自己真实付费和免费额度，没挂任何链接"
+      ],
+      "basis": "平台禁止私下交易、兼职刷单与诱导站外交易规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-TRAFFIC-003",
+      "title": "评论引导限平台内且低频率",
+      "category": "traffic",
+      "severity": "manual",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "comment"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "每条评论末尾都挂『看我主页』",
+        "在无关热帖下面硬转红黑榜"
+      ],
+      "safe_examples": [
+        "评论主体先给出信息增量，约 1/10 的评论才自然带一句『主页置顶有完整账单』",
+        "引导只走平台内主页/置顶/合集/投稿/公众号，不贴链接"
+      ],
+      "basis": "各平台评论区社区秩序规则；本模块「先给价值，再谈主页」原则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-TRAFFIC-005",
+      "title": "微信生态外链与承接边界",
+      "category": "traffic",
+      "severity": "manual",
+      "platforms": [
+        "weixin"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "在公众号菜单『跳转网页』填站外链接",
+        "在评论区甩第三方网址或二维码"
+      ],
+      "safe_examples": [
+        "视频号与公众号走官方绑定/组件互引",
+        "公众号跳转网页只填公众号已发表内容或自有链接"
+      ],
+      "basis": "微信视频号与公众号运营规范；公众号跳转网页仅支持公众号自有链接（2026-12-14 实测）",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-TRAFFIC-006",
+      "title": "跨平台与其他平台名导流提示",
+      "category": "traffic",
+      "severity": "warn",
+      "platforms": [
+        "bilibili",
+        "douyin",
+        "xiaohongshu"
+      ],
+      "scopes": [
+        "comment",
+        "profile"
+      ],
+      "status": "active",
+      "patterns": [
+        "微信|公众号|视频号|企业微信|微信群|小红书|抖音|快手|微博|B站"
+      ],
+      "bad_examples": [
+        "想看完整版去我公众号",
+        "抖音上也有号，搜同名"
+      ],
+      "safe_examples": [
+        "完整版在我主页置顶那期，可以对照自己需求看",
+        "我投稿的合集里有这期完整红黑榜"
+      ],
+      "basis": "B站外链与联系方式受限、抖音私域引流管控严、小红书站外引流受限；站内承接优先于提及其他平台",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-AUTH-001",
+      "title": "不可验证的口碑与从众表述",
+      "category": "authenticity",
+      "severity": "warn",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "comment",
+        "profile",
+        "content"
+      ],
+      "status": "active",
+      "patterns": [
+        "用了都说好|亲测有效|谁用谁知道|身边(?:的)?(?:人|朋友|同事)都在用|大家都在用|全网(?:都)?在(?:用|夸|推)"
+      ],
+      "bad_examples": [
+        "用了都说好，亲测有效",
+        "身边朋友都在用"
+      ],
+      "safe_examples": [
+        "我自己用下来的感受是写长文更顺手，但不一定适合每个人",
+        "我的样本只有自己一个，方法和账单都可以对照"
+      ],
+      "basis": "《广告法》真实性原则；平台虚假口碑与虚假种草治理规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-AUTH-002",
+      "title": "伪造实测、账单与使用经历",
+      "category": "authenticity",
+      "severity": "manual",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "没测过就写『实测省了 6 小时』",
+        "编造账单金额和翻车经历"
+      ],
+      "safe_examples": [
+        "模板里的【】必须用真实账单、录屏、发布记录替换；没有就删掉该句",
+        "只说真实用过的工具，没长期用过的只做方法讨论"
+      ],
+      "basis": "《广告法》真实性原则；平台虚假营销与虚假种草治理规则；本账号「只做真实实测」定位",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-AUTH-003",
+      "title": "AI 生成/合成内容标识",
+      "category": "authenticity",
+      "severity": "manual",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "AI 生成画面/配音不勾选 AI 声明",
+        "把 AI 生成内容说成真人实拍并声明原创"
+      ],
+      "safe_examples": [
+        "发布页要求 AI 标识时如实勾选，正文/简介按平台要求说明",
+        "AI 辅助写的评论由 Owner 改写，以本人真实经历为准"
+      ],
+      "basis": "国家网信办等《人工智能生成合成内容标识办法》与各平台 AI 内容标识要求",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-AUTH-004",
+      "title": "冒充素人或虚构身份与好评",
+      "category": "authenticity",
+      "severity": "manual",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "comment",
+        "profile"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "用小号冒充路人夸自己",
+        "虚构『姐妹反馈』『学员好评』"
+      ],
+      "safe_examples": [
+        "只以当前账号本人身份发言，不用小号互吹",
+        "引用他人评价要真实、可追溯并获授权"
+      ],
+      "basis": "平台虚假种草、素人代写与虚假评价治理规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-ENGAGE-001",
+      "title": "诱导点赞、关注、转发与抽奖",
+      "category": "engagement",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "互关|互粉|互赞|互评|有赞必回|必回关|先赞后看|不(?:点赞|关注|转发)不是|必须(?:关注|点赞|转发)|关注(?:我)?(?:再|才能)看",
+        "关注(?:抽奖|领|送)|点赞(?:抽奖|领|送)|转发(?:抽奖|领|送)|评论(?:抽奖|领|送)|转发到(?:群|朋友圈)|分享给(?:好友|群)|拉(?:群|人)",
+        "扣1(?:领|发|拉|进)|评论区扣"
+      ],
+      "bad_examples": [
+        "互关互粉，有赞必回",
+        "转发到群抽奖，不转不是真粉",
+        "评论区扣1领资料"
+      ],
+      "safe_examples": [
+        "觉得有用可以先存下，不同意见欢迎在评论区摆事实",
+        "想要实测哪个工具，评论区留个名字，我按真实需求排期"
+      ],
+      "basis": "各平台诱导互动治理规则；微信不得诱导分享/关注/点赞",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-ENGAGE-002",
+      "title": "刷量、水军与脚本自动评论",
+      "category": "engagement",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "水军|刷粉|刷赞|刷评论|刷播放|买粉|买赞|买评论|刷量|群控|自动评论|脚本评论|评论机器人|互评群|养号"
+      ],
+      "bad_examples": [
+        "需要刷赞刷评论的找我",
+        "自动评论脚本养号中"
+      ],
+      "safe_examples": [
+        "我只用自己的账号，一条一条人工回复",
+        "只做真实互动，数据不好就改内容"
+      ],
+      "basis": "各平台反作弊、反水军与自动化刷量规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-ENGAGE-003",
+      "title": "重复模板刷屏与批量复制",
+      "category": "engagement",
+      "severity": "manual",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "comment"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "同一段话复制到 10 个热帖下",
+        "同一帖子连发多条相似评论"
+      ],
+      "safe_examples": [
+        "每条评论按原帖改写至少 30%，同一帖子只评 1 条",
+        "新号每平台每天 1–2 条，稳定后 3–5 条"
+      ],
+      "basis": "平台反垃圾营销与重复内容治理规则；本模块评论区运营纪律",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-BRAND-001",
+      "title": "侮辱、诽谤与拉踩具体品牌/个人",
+      "category": "brand",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "垃圾|骗子|骗局|黑心|无良|圈钱|坑钱|割韭菜|智商税|傻[逼比bB]|脑残|弱智|滚蛋|闭嘴|去死|恶心"
+      ],
+      "bad_examples": [
+        "XX 工具就是垃圾，买它的是智商税",
+        "这作者就是个骗子"
+      ],
+      "safe_examples": [
+        "这个工具不适合我的场景，我最后没留下来",
+        "黑榜只对类不对家，不点名贬低具体品牌"
+      ],
+      "basis": "《广告法》禁止贬低他人；平台禁止侮辱诽谤与恶意拉踩规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-BRAND-002",
+      "title": "引战、群体对立与人身攻击",
+      "category": "brand",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "粉红|汉奸|卖国|拳师|普信男|普信女|女拳|男拳|地域黑|脑残粉|小学生滚|你不配"
+      ],
+      "bad_examples": [
+        "地域黑都这样，普信男才买这个",
+        "动不动就扣拳师帽子"
+      ],
+      "safe_examples": [
+        "不同的使用场景可以各自说自己的体验，不用互相说服",
+        "不同意可以摆事实，不上升到人身和群体"
+      ],
+      "basis": "平台社区文明规范；网络暴力与群体对立治理要求",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-BRAND-003",
+      "title": "版权、原创与搬运",
+      "category": "brand",
+      "severity": "manual",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "content",
+        "comment"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "整段复制他人热评或文案当自己的评论",
+        "搬运他人视频/笔记/图片不标来源"
+      ],
+      "safe_examples": [
+        "引用他人观点注明来源；评论用自己的话结合真实经历",
+        "字体、BGM、影视片段、图片须有授权或可商用来源"
+      ],
+      "basis": "《著作权法》与平台原创保护规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-PRIV-001",
+      "title": "个人隐私与肖像",
+      "category": "privacy",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "人肉|开盒|身份证号|曝光(?:他|她|其)(?:的)?(?:手机号|住址|单位|学校|家人)"
+      ],
+      "bad_examples": [
+        "帮他开盒，曝光他的手机号和住址",
+        "发一下对方身份证号"
+      ],
+      "safe_examples": [
+        "涉及他人聊天记录会先打码，避免暴露隐私",
+        "路人正脸、工牌、地址等个人信息一律打码或移除"
+      ],
+      "basis": "《个人信息保护法》《民法典》人格权规定；平台隐私保护规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-SENS-001",
+      "title": "敏感类目与专业资质",
+      "category": "sensitive",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "荐股|带单|保本|保收益|内幕消息|药到病除|保过|保录取|包就业|贷款包过"
+      ],
+      "bad_examples": [
+        "跟着老师带单，保本保收益",
+        "报班保过、包就业"
+      ],
+      "safe_examples": [
+        "这份红黑榜只聊效率工具，不碰医疗、金融、教育承诺",
+        "没有资质不做效果承诺；敏感类目先看平台资质要求"
+      ],
+      "basis": "《广告法》特殊行业规定与平台资质审核规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-SENS-002",
+      "title": "未成年人保护",
+      "category": "sensitive",
+      "severity": "block",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [
+        "(?:未成年|小学生|初中生)[^。！？\\n]{0,10}(?:打赏|刷礼物|私信我|私信拿|充值|转账|进群)"
+      ],
+      "bad_examples": [
+        "小学生刷礼物进群",
+        "未成年私信我拿链接"
+      ],
+      "safe_examples": [
+        "面向未成年人不做营销，也不诱导消费",
+        "不利用学生身份做营销噱头，不展示危险行为"
+      ],
+      "basis": "《未成年人保护法》与平台未成年人保护规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-ADS-001",
+      "title": "商业合作与广告披露",
+      "category": "ads",
+      "severity": "manual",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "收了品牌钱却写成『纯自费实测』",
+        "商单不按平台要求走报备/标注"
+      ],
+      "safe_examples": [
+        "商单、返佣、联盟链接按平台要求标注商业推广与报备",
+        "不恰饭就如实写不恰饭；恰饭就明说恰饭"
+      ],
+      "basis": "《互联网广告管理办法》与平台商业推广报备/标注规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-PLAT-001",
+      "title": "微信生态诱导与互推边界",
+      "category": "platform",
+      "severity": "manual",
+      "platforms": [
+        "weixin"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "『转发到群解锁资料』",
+        "『必须关注才能看全文』"
+      ],
+      "safe_examples": [
+        "不诱导分享、不诱导关注、不胁迫点赞评论转发",
+        "视频号与公众号通过官方绑定和正常内容互引承接"
+      ],
+      "basis": "微信生态运营规范与诱导行为治理规则",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-GOV-001",
+      "title": "对外动作 Owner 人工确认",
+      "category": "governance",
+      "severity": "manual",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "bot 自动发评论、自动回复私信、自动关注点赞",
+        "未经 Owner 授权修改账号设置或发布内容"
+      ],
+      "safe_examples": [
+        "bot 只出草稿与检查结果；发布、评论、回复、置顶、私信、关注、点赞由 Owner 人工执行或明确授权",
+        "不登录、不上传、不读取 Cookie/Token"
+      ],
+      "basis": "媒体运营授权边界：发布、评论、私信、关注、点赞等对外动作由 Owner 人工确认",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    },
+    {
+      "id": "CMP-GOV-002",
+      "title": "规则时效与从严原则",
+      "category": "governance",
+      "severity": "manual",
+      "platforms": [
+        "all"
+      ],
+      "scopes": [
+        "all"
+      ],
+      "status": "active",
+      "patterns": [],
+      "bad_examples": [
+        "拿旧规则为高风险话术背书",
+        "平台已提示违规还反复重发同类评论"
+      ],
+      "safe_examples": [
+        "不确定时按更严一侧处理；发布页提示优先并记录判断依据",
+        "规则库按 UPDATE-PROTOCOL 每周复核，遇新规或事故 24 小时内补规则"
+      ],
+      "basis": "合规从新从严原则：平台页面提示与本库冲突时以更严者为准",
+      "verified_at": "2026-12-14",
+      "review_by": "2026-12-21"
+    }
+  ],
+  "watchlist": [
+    {
+      "topic": "AI 生成/合成内容标识",
+      "why": "国家与平台标识要求持续细化，AI 辅助脚本、配音、画面、数字人都可能被纳入显式标识与声明范围。",
+      "status": "watch"
+    },
+    {
+      "topic": "评论区与私信站外导流",
+      "why": "谐音、图片、截图、跨平台暗语等规避导流是持续治理重点，平台识别会越来越严。",
+      "status": "watch"
+    },
+    {
+      "topic": "软性商业合作与返佣披露",
+      "why": "商单报备、联盟返佣、『纯自费』表述真实性的检查趋严，需保留合作与账单凭证。",
+      "status": "watch"
+    },
+    {
+      "topic": "虚假测评与黑榜点名边界",
+      "why": "对比测评须基于可验证事实，只对类不对家；对具体品牌的负面结论必须留存测试记录。",
+      "status": "watch"
+    },
+    {
+      "topic": "数字人与深度合成",
+      "why": "数字人口播需显式标识、真人授权与不误导；批量矩阵同质化内容被重点限流。",
+      "status": "watch"
+    }
+  ]
+}

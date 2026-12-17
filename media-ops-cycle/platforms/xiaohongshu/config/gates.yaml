@@ -1,0 +1,31 @@
+# xhs-ops-cycle 门禁策略：format / quality / compliance / publish-preflight / publish。
+# format、quality、compliance 自动执行；publish-preflight 仅在使用发布辅助预填时执行（optional）；
+# publish 必须人工，只有 human:owner 可放行。
+
+defaults:
+  mode: auto
+  on_fail: block
+
+gates:
+  format:
+    mode: auto
+    on_fail: block
+    scope: 结构、字数、尺寸与文件完整性
+  quality:
+    mode: auto
+    on_fail: block
+    scope: 钩子、目标读者、差异化、具体度、封面可读性与可收藏件
+  compliance:
+    mode: auto
+    on_fail: block
+    scope: 极限词、外链与二维码、版权素材、功效与金融类宣称、AI 生成声明
+  publish-preflight:
+    mode: auto
+    on_fail: block
+    optional: true
+    scope: 发布页预填状态与发布包一致性（标题/正文/图片/话题/AI 声明），发布按钮未点击
+  publish:
+    mode: manual
+    on_fail: block
+    assignee: human:owner
+    scope: Owner 人工发布与发布回执回填

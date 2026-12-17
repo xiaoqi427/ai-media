@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "title": "AI 提效实录 · 笑点测试片",
+  "genre": "comedy",
+  "durationSeconds": 45,
+  "voice": {
+    "source": "human_recording",
+    "notes": "如实填写：human_recording=Owner 自录；licensed_actor=Owner 同意的授权真人；ai_placeholder=仅 animatic，终审判 blocker。"
+  },
+  "characters": [
+    { "name": "王总", "actorClip": "clip-wang-01" },
+    { "name": "老K", "actorClip": "clip-laoK-01" },
+    { "name": "小周", "actorClip": "clip-xiaozhou-01" }
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "seconds": 7,
+      "setup": "王总宣布三个人的活以后一个人干",
+      "visibleAction": "王总一巴掌拍桌，咖啡杯弹起 20cm，老K和小周同时缩脖子",
+      "gag": "拍桌震飞咖啡杯",
+      "gagType": "physical",
+      "reaction": "小周盯着落下的杯子，慢慢缩脖子 0.8s",
+      "sound": "拍桌 thud + 杯子叮 + 半拍静默",
+      "voice": "压着火，重音在『三』，句尾停 0.4s"
+    },
+    {
+      "id": "b2",
+      "seconds": 7,
+      "setup": "王总问 AI 能不能干三个人的活",
+      "visibleAction": "屏幕上的 AI 光标举手，把『三个人』图标逐个拖进碎纸机",
+      "gag": "AI 把三个人图标碎掉",
+      "gagType": "prop",
+      "reaction": "老K偷偷把自己的工位名牌翻面，0.6s",
+      "sound": "碎纸机嗡一声 + 纸屑音",
+      "voice": "得意、轻快，『三』上扬"
+    },
+    {
+      "id": "b3",
+      "seconds": 8,
+      "setup": "小周让 AI 只改一个按钮",
+      "visibleAction": "AI 把按钮放大成半屏，弹出 7 层设计系统面板，按钮自己长出菜单",
+      "gag": "改一个按钮产出七层架构",
+      "gagType": "visual",
+      "reaction": "小周眼睛眨两下，额头冒汗符号，定格 0.5s",
+      "sound": "连续 7 个弹出提示音，音高递增后突然掐断",
+      "voice": "疲惫、句尾叹气「只要一行」"
+    },
+    {
+      "id": "b4",
+      "seconds": 8,
+      "setup": "AI 交出一份《稳定版本定位算法》",
+      "visibleAction": "小周抓起 300 页报告，纸页像瀑布一样从屏幕顶泻下，把他埋到只剩眼睛",
+      "gag": "报告瀑布把人埋住",
+      "gagType": "situational",
+      "reaction": "小周从纸堆里伸出一只手，把报告推回去，0.7s",
+      "sound": "纸张哗啦 + 落地闷响",
+      "voice": "平静到发冷，重音在『稳定』"
+    },
+    {
+      "id": "b5",
+      "seconds": 7,
+      "setup": "小周决定全部删掉重写",
+      "visibleAction": "小周按下回车，代码窗口一行行消失，最后只剩一行；他整张脸被屏幕光照亮",
+      "gag": "删到只剩一行",
+      "gagType": "verbal",
+      "reaction": "老K凑近屏幕，眼镜滑到鼻尖，0.5s",
+      "sound": "回车咔哒 + 连续删除短音 + 一行代码叮",
+      "voice": "从牙缝里挤出来，越说越快"
+    },
+    {
+      "id": "b6",
+      "seconds": 8,
+      "setup": "一行代码跑起来了，标题被改成『一个人如何干三个人的活』",
+      "visibleAction": "小周瘫在椅子上，工牌滑落；王总探头看了一眼屏幕，默默把『三人』牌翻成『一人』",
+      "gag": "老板偷偷换牌子",
+      "gagType": "physical",
+      "reaction": "三人互看，画面定格成黑白，0.8s",
+      "sound": "成功 chime + 盖章 stamp + 静默",
+      "voice": "释然、气声，『跑起来了』轻读"
+    }
+  ]
+}

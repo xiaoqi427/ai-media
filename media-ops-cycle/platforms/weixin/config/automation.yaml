@@ -1,0 +1,73 @@
+# 微信生态自动化边界
+# 只做本地准备与检查；不登录、不上传、不点最终发布。
+
+platform: weixin
+mode: manual
+default_content_dir: content-studio/weixin
+
+video:
+  prep: tools/weixin-prep.py video
+  auto:
+    - 横转竖
+    - 抽帧
+    - 三版封面
+    - 标题/描述规范化
+    - 发布计划
+  manual:
+    - 上传
+    - 填写标题/描述/话题
+    - 封面上传
+    - 合集/位置/活动/扩展链接/定时/可见范围
+  declarations:
+    ai: manual
+    original: manual
+    commercial: manual
+  final_publish: owner
+
+article:
+  prep: tools/weixin-prep.py article
+  auto:
+    - 标题/摘要校验
+    - 正文字数/段落/小标题/图片统计
+    - 外链与敏感词提示
+    - 声明冲突检查
+    - 发布计划
+  manual:
+    - 排版
+    - 封面上传
+    - 原创/转载/AI/广告声明
+    - 群发对象/分组
+  declarations:
+    original: manual
+    repost: manual
+    ai: manual
+    commercial: manual
+  final_publish: owner
+
+promotion:
+  content_heat: owner
+  live_commerce: owner
+  mutual_selection: owner
+  douyin_like_paid: not-applicable
+  budget_approval: owner
+
+gates:
+  format: auto
+  compliance: manual
+  promotion: manual
+  publish: manual
+  assignee: "human:owner"
+
+cadence:
+  video_per_week: 2
+  article_per_week: 1
+  review: weekly
+  retro: monthly
+
+red_lines:
+  - 不保存账号、口令、Cookie、Token
+  - 不上传、不登录、不点最终发布
+  - 不伪造数据
+  - 不搬运、不洗稿、不盗用素材
+  - AI 内容必须声明
+  - 付费动作必须 Owner 批准

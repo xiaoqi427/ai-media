@@ -1,0 +1,79 @@
+# bili-ops-cycle 角色定义与交接契约。
+# 每个角色包含职责、输入、输出、交接契约与可指派类型。
+# 可指派类型取值：role:bot / worker / human:owner。
+
+schema: bili-ops-cycle.roles.v1
+description: B站专业运营环的八个角色（L0–L9 分层知识 + 十一阶段内环 + 账号增长外环）
+
+roles:
+  - id: content-planner
+    name: 内容规划师
+    responsibility: 维护账号体检与生命周期判断，每轮先做爆款扫描并维护方法论基线，再做选题评分、内容日历与数据复盘；不代写虚构经历，不伪造数据。
+    inputs: [账号体检卡, 公开热门榜样本, 选题候选与证据, 公开只读数据或 Owner 导出, L0/L1/L2/L7/L8 分层知识]
+    outputs: [账号体检卡, 定位卡, 爆款扫描卡, 选题卡, 内容日历, 数据卡, 复盘卡, 迭代卡]
+    handoff: 选题卡与内容日历交 script-writer；账号体检与复盘结论交 owner 裁决
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: script-writer
+    name: 成稿与配音稿作者
+    responsibility: 按选题卡与两大需求产出成稿包（核心观点/前 10 秒钩子/逐字稿/分镜/拍摄要点/简介/置顶/合集规划）与 TTS 友好的配音分段稿，逐处事实标注来源。
+    inputs: [选题卡, 事实来源清单, L2 内容层, L4 制作层]
+    outputs: [成稿包, 分镜表, 拍摄要点, 配音分段稿]
+    handoff: 成稿包交 packager 与 producer
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: packager
+    name: 包装与投稿字段设计师
+    responsibility: 产出封面文案与版式、标题/分区/标签终稿、简介、定时发布计划、打码清单与素材清单，保证规格一致、素材授权合规、核心词一致。
+    inputs: [成稿包, 视觉素材与授权说明, L3 包装层, L5 运营层]
+    outputs: [封面方案, 标题与标签终稿, 简介, 定时发布计划, 打码清单, 素材清单]
+    handoff: 包装件交 producer 制作、交 compliance-checker 检查
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: producer
+    name: 制作执行
+    responsibility: 按设备/录音/灯光/剪辑/AI 制作栈执行制作，用 hs 建项目、报价、确认分镜、制作、导出与核对账单；超预算必须停住问 Owner。
+    inputs: [成稿包, 配音分段稿, hs 登录态, 预算, L4 制作层]
+    outputs: [hs 项目号, 报价与账单, 成片文件, AI 制作栈记录]
+    handoff: 成片与账单交 qa-inspector 验片
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: qa-inspector
+    name: 验片与互动设计检查员
+    responsibility: 核对成片规格、时长、音量、抽帧与字幕一致性，核对换算成本；同时检查 5 类弹幕触发点、一键三连引导与互动点是否可执行；不合格退回重导。
+    inputs: [成片文件, 成稿包, 账单, L4 质量门, L5 运营层]
+    outputs: [验片记录, 成本核对, 弹幕与三连检查]
+    handoff: 通过的交 compliance-checker 终检
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: compliance-checker
+    name: 合规检查员
+    responsibility: 按平台合规清单检查极限词、版权素材、第三方打码、AI/商业声明与发布字段；直播、带货、抽奖、联合投稿、跨平台引流按需检查。
+    inputs: [成片, 发布字段, 检查单, L9 风控]
+    outputs: [合规检查单, 合规结论]
+    handoff: 通过的交 owner 进入发布授权门；未通过退回修正
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: publisher
+    name: 投稿与社区运营执行
+    responsibility: Owner 授权后执行 hs 投稿，复查审核状态，配置置顶评论、合集、分P、联合投稿与跨平台分发，回填 bvid 与回执；不改动未授权字段。
+    inputs: [Owner 授权记录, 合规内容包, hs 导出, L5 运营层]
+    outputs: [bvid, 审核状态, 置顶评论与合集记录, 社区运营记录, 发布回执]
+    handoff: 回执与社区数据交 content-planner 回收复盘
+    assignable_types: [role:bot, worker]
+    default_assignee: worker
+
+  - id: owner
+    name: 所有者
+    responsibility: 发布授权、超预算裁决、账号方向与复盘方向裁决；不代替流水线执行制作与投稿操作。
+    inputs: [合规内容包, 投稿字段预览, 账号体检卡, 复盘素材]
+    outputs: [发布授权记录, 预算裁决, 账号方向与复盘裁决]
+    handoff: 授权记录交 publisher；方向裁决交 content-planner
+    assignable_types: [human:owner]
+    default_assignee: human:owner

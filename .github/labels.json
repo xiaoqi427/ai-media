@@ -1,0 +1,122 @@
+[
+  {
+    "group": "流程",
+    "name": "流程:已计划",
+    "orca": "planned",
+    "color": "0E8A16",
+    "description": "已就绪，AI 可领取（Owner 新建 issue 时模板自带；Orca 状态：已计划 planned）"
+  },
+  {
+    "group": "流程",
+    "name": "流程:进行中",
+    "orca": "in-progress",
+    "color": "1D76DB",
+    "description": "AI 已领取，正在改（Orca 状态：进行中 in-progress）"
+  },
+  {
+    "group": "流程",
+    "name": "流程:等待中",
+    "orca": "waiting",
+    "color": "FBCA04",
+    "description": "等外部条件（CI、上游依赖、回复）——评论写清等什么、什么会唤醒（Orca 状态：等待中 waiting）"
+  },
+  {
+    "group": "流程",
+    "name": "流程:需要你",
+    "orca": "needs-you",
+    "color": "D93F0B",
+    "description": "等 Owner 验收 PR 或拍板——评论写清问题、选项与推荐（Orca 状态：需要你 needs-you）"
+  },
+  {
+    "group": "流程",
+    "name": "流程:已完成",
+    "orca": "done",
+    "color": "5319E7",
+    "description": "Owner 验收通过（通常同时关 issue；Orca 状态：已完成 done）"
+  },
+  {
+    "group": "流程",
+    "name": "流程:已取消",
+    "orca": "canceled",
+    "color": "8C959F",
+    "description": "放弃 / 不合并——评论写原因（Orca 状态：已取消 canceled）"
+  },
+  {
+    "group": "分类",
+    "name": "分类:核心框架",
+    "color": "6F42C1",
+    "description": "media-ops-cycle/SKILL.md、core/workflow、core/compliance、core/platform-matrix"
+  },
+  {
+    "group": "分类",
+    "name": "分类:viral-lab",
+    "color": "008672",
+    "description": "media-ops-cycle/core/viral-lab（爆款拆解、模型库、diagnose、题材库）"
+  },
+  {
+    "group": "分类",
+    "name": "分类:AI导演",
+    "color": "E67E22",
+    "description": "ai-director（AI 导演、动作喜剧、配音表演、成片自审评分卡、director_review.py）"
+  },
+  {
+    "group": "分类",
+    "name": "分类:进化台账",
+    "color": "34495E",
+    "description": "evolution（EVO 记录、LOG 索引、台账协议与自检）"
+  },
+  {
+    "group": "分类",
+    "name": "分类:平台-B站",
+    "color": "FB7299",
+    "description": "media-ops-cycle/platforms/bilibili"
+  },
+  {
+    "group": "分类",
+    "name": "分类:平台-抖音",
+    "color": "FE2C55",
+    "description": "media-ops-cycle/platforms/douyin"
+  },
+  {
+    "group": "分类",
+    "name": "分类:平台-小红书",
+    "color": "FF2442",
+    "description": "media-ops-cycle/platforms/xiaohongshu"
+  },
+  {
+    "group": "分类",
+    "name": "分类:平台-微信",
+    "color": "07C160",
+    "description": "media-ops-cycle/platforms/weixin（视频号 + 公众号）"
+  },
+  {
+    "group": "分类",
+    "name": "分类:脚本工具",
+    "color": "1F6FEB",
+    "description": "media-ops-cycle/tools 与各平台 tools/"
+  },
+  {
+    "group": "分类",
+    "name": "分类:模板",
+    "color": "1B7F79",
+    "description": "media-ops-cycle/templates 与各平台 templates/"
+  },
+  {
+    "group": "分类",
+    "name": "分类:脱敏",
+    "color": "D4A72C",
+    "description": "脱敏 / 敏感信息相关（去品牌名、自有 ID、自有数据）"
+  },
+  {
+    "group": "分类",
+    "name": "分类:仓库文档",
+    "color": "6E7781",
+    "description": "仓库根 README.md、AGENTS.md、.github/"
+  },
+  {
+    "group": "分类",
+    "name": "分类:新增技能",
+    "color": "8957E5",
+    "description": "往 ai-media 加新的技能 / 模块"
+  }
+]

@@ -1,0 +1,26 @@
+# douyin-ops-cycle 门禁策略：format / compliance / promotion / publish。
+# format 与 compliance 自动执行；promotion（DOU+ 等投流）与 publish 必须 Owner 授权。
+
+defaults:
+  mode: auto
+  on_fail: block
+
+gates:
+  format:
+    mode: auto
+    on_fail: block
+    scope: 定位卡、爆款扫描卡、选题卡、逐字稿与 3 秒钩子、竖版封面、标题与话题、成片规格与字幕、验片报告、工作项字段
+  compliance:
+    mode: auto
+    on_fail: block
+    scope: 极限词、虚假承诺、版权与搬运、肖像隐私、AI 内容标识、敏感类目、私域引流、抽奖、未成年人
+  promotion:
+    mode: manual
+    on_fail: block
+    assignee: human:owner
+    scope: DOU+、星图、商业合作、抽奖预算；任何花费或对外承诺先报 Owner
+  publish:
+    mode: manual
+    on_fail: block
+    assignee: human:owner
+    scope: Owner 明确授权后，由流水线执行发布并回填作品 ID 与链接

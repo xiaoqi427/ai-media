@@ -1,0 +1,53 @@
+{
+  "id": "douyin-YYYYMMDD-slug",
+  "title": "",
+  "platform": "douyin",
+  "stage": "positioning",
+  "status": "draft",
+  "owner_role": "content-planner",
+  "account": {
+    "positioning": "",
+    "profile_ready": false
+  },
+  "trend_scan": {
+    "scanned_at": "",
+    "samples": 0,
+    "conclusion": ""
+  },
+  "content": {
+    "hook": "",
+    "viewpoint": "",
+    "evidence": []
+  },
+  "packaging": {
+    "title": "",
+    "cover": "",
+    "topics": [],
+    "collection": "",
+    "scheduled_at": ""
+  },
+  "production": {
+    "file": "",
+    "spec": "1080x1920/30fps",
+    "subtitles": ""
+  },
+  "publish": {
+    "authorized_by": "",
+    "published_at": "",
+    "aweme_id": "",
+    "url": ""
+  },
+  "promotion": {
+    "dou_plus_budget": 0,
+    "approved_by": "",
+    "goal": ""
+  },
+  "gates": {
+    "format": "pending",
+    "compliance": "pending",
+    "promotion": "pending",
+    "publish": "pending"
+  },
+  "handoffs": [],
+  "updated_at": ""
+}

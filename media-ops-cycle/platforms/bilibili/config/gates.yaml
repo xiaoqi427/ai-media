@@ -1,0 +1,27 @@
+# bili-ops-cycle 门禁策略：format / compliance / spend / publish。
+# format 与 compliance 自动执行；spend 在预算内自动、超预算转 Owner；publish 必须 Owner 授权。
+
+defaults:
+  mode: auto
+  on_fail: block
+
+gates:
+  format:
+    mode: auto
+    on_fail: block
+    scope: 账号体检卡、内容日历、选题评分、两大需求/核心观点/分享触发、爆款扫描卡、成稿包完整性、配音稿切分、包装字段与定时发布、成片规格/音量/字幕、5 类弹幕与一键三连、社区运营、工作项字段
+  compliance:
+    mode: auto
+    on_fail: block
+    scope: 极限词、版权素材、第三方产品打码、AI/商业声明、外链与二维码、直播/带货/抽奖/联合投稿/跨平台引流
+  spend:
+    mode: auto
+    on_fail: block
+    budget_peanuts: 600
+    escalate: human:owner
+    scope: 花生AI 制作报价；报价不超过预算自动确认，超出必须 Owner 放行
+  publish:
+    mode: manual
+    on_fail: block
+    assignee: human:owner
+    scope: Owner 明确授权后，由流水线执行投稿与配套（置顶评论/合集/分P/联合投稿/跨平台），并回填 bvid

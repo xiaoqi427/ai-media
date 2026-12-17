@@ -1,0 +1,26 @@
+# weixin-ops-cycle 门禁策略：format / compliance / promotion / publish。
+# format 与 compliance 自动执行；promotion（加热/投流/互选/带货/广告）与 publish 必须 Owner 授权。
+
+defaults:
+  mode: auto
+  on_fail: block
+
+gates:
+  format:
+    mode: auto
+    on_fail: block
+    scope: 视频号成片规格、三版封面、短标题与描述、公众号标题摘要正文、首图小图、工作项字段
+  compliance:
+    mode: auto
+    on_fail: block
+    scope: AI 声明、原创声明、转载授权、广告标注、极限词、版权、肖像隐私、敏感类目、诱导分享
+  promotion:
+    mode: manual
+    on_fail: block
+    assignee: human:owner
+    scope: 内容加热、直播投流、视频号互选、带货坑位、公众号广告；任何花费或对外承诺先报 Owner
+  publish:
+    mode: manual
+    on_fail: block
+    assignee: human:owner
+    scope: Owner 明确授权后，由 Owner 点视频号发布或公众号群发，并回填作品 ID/文章链接与时间
