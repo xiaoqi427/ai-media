@@ -91,6 +91,12 @@
   },
   {
     "group": "分类",
+    "name": "分类:平台-快手",
+    "color": "FF7300",
+    "description": "media-ops-cycle/platforms/kuaishou"
+  },
+  {
+    "group": "分类",
     "name": "分类:脚本工具",
     "color": "1F6FEB",
     "description": "media-ops-cycle/tools 与各平台 tools/"
