@@ -14,10 +14,10 @@ AI 媒体运营技能库（脱敏版）：B站 / 抖音 / 小红书 / 微信视�
 
 - media-ops-cycle/ — 全平台媒体运营统一技能
   - SKILL.md：总入口、十一阶段内环、发布前硬门槛（P0）
-  - platforms/：bilibili / douyin / xiaohongshu / weixin 四个平台模块（方法、模板、工具、自检）
+  - platforms/：bilibili / douyin / xiaohongshu / weixin / kuaishou 五个平台模块（方法、模板、工具、自检）
   - core/compliance/：合规规则库（rulebook.json + lint）
   - core/viral-lab/：爆款拆解 → 成功模型库 → 画题 → 题材库 → 复盘诊断（scripts/diagnose.py）
-  - scripts/selftest.py：统一自检（根结构 + 合规 + viral-lab + ai-director + 四平台）
+  - scripts/selftest.py：统一自检（根结构 + 合规 + viral-lab + ai-director + 五平台）
   - tools/audit_leakage.py：防泄漏安全审计
 - ai-director/ — AI 导演与成片自审模块（导演协议、动作喜剧、配音表演、评分卡、director_review.py、自检）
 - evolution/ — 进化台账（README 协议、TEMPLATE、LOG 索引、records/ EVO 记录、selftest.py）
@@ -25,7 +25,7 @@ AI 媒体运营技能库（脱敏版）：B站 / 抖音 / 小红书 / 微信视�
 ## 快速开始
 
     cd media-ops-cycle
-    python3 scripts/selftest.py       # 统一自检（含 ai-director、四平台）
+    python3 scripts/selftest.py       # 统一自检（含 ai-director、五平台）
     python3 tools/audit_leakage.py    # 敏感信息静态扫描
 
     cd ..

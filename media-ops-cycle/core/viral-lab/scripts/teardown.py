@@ -33,7 +33,7 @@ try:
 except Exception:  # pragma: no cover - 独立运行时兜底
     _vlab = None
     DIMENSIONS = ("hook", "structure", "emotion", "topic", "package", "interaction", "craft")
-    PLATFORMS = ("bilibili", "douyin", "xiaohongshu", "weixin")
+    PLATFORMS = ("bilibili", "douyin", "xiaohongshu", "weixin", "kuaishou")
     TEARDOWN_SCHEMA = "viral-teardown.v1"
 
 SCHEME = "http" + "s"

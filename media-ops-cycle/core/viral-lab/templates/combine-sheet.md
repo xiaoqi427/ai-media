@@ -2,7 +2,7 @@
 
 > `viral_lab.py combine` 生成同结构的卡片；本文件说明怎么读、怎么筛。
 
-- 平台：<bilibili | douyin | xiaohongshu | weixin>
+- 平台：<bilibili | douyin | xiaohongshu | weixin | kuaishou>
 - 约束（固定的维度）：<如 --topic topic.tutorial>
 - 随机种子：<rng-seed>
 - 候选组合数：<3–5>

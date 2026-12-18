@@ -16,7 +16,7 @@
 ## 登记方式（二选一）
 
 ```text
-python3 scripts/viral_lab.py model-add --id <维度>.<slug> --dimension <维度> --name "名称" --definition "定义" --formula "句式" --fit "适用条件" --risk "风险" --platforms "bilibili,douyin,xiaohongshu,weixin"
+python3 scripts/viral_lab.py model-add --id <维度>.<slug> --dimension <维度> --name "名称" --definition "定义" --formula "句式" --fit "适用条件" --risk "风险" --platforms "bilibili,douyin,xiaohongshu,weixin,kuaishou"
 ```
 
 或直接编辑 `../models/success-models.json`，再跑 `python3 scripts/selftest.py` 确认结构合法。

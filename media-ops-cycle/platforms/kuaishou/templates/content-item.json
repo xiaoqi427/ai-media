@@ -1,0 +1,25 @@
+{
+  "id": "kuaishou-YYYYMMDD-slug",
+  "title": "示例标题",
+  "platform": "kuaishou",
+  "stage": "positioning",
+  "status": "planned",
+  "owner_role": "content-planner",
+  "account": "示例账号",
+  "trend_scan": {},
+  "content": {},
+  "packaging": {},
+  "production": {},
+  "publish": {
+    "photo_id": "",
+    "receipt_status": ""
+  },
+  "promotion": {},
+  "gates": {
+    "format": "pending",
+    "compliance": "pending",
+    "publish": "pending"
+  },
+  "handoffs": [],
+  "updated_at": "YYYY-MM-DDTHH:MM:SS+08:00"
+}

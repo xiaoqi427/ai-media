@@ -1,6 +1,6 @@
 ---
 name: media-ops-cycle
-description: 全平台内容运营 Cycle（media-ops-cycle）。触发：B站运营、抖音运营、小红书运营、微信运营、视频号、公众号、四平台合并运营、跨平台内容日历、选题、爆款拆解、拉片、成功逻辑模型、模型组合、画题、题材库、脚本、封面包装、发布前检查、发布授权、数据复盘、账号体检、平台路由。输出：共享运营内核（含 core/viral-lab 拆解画题引擎）+ platforms/bilibili、platforms/douyin、platforms/xiaohongshu、platforms/weixin 四个自包含平台模块。
+description: 全平台内容运营 Cycle（media-ops-cycle）。触发：B站运营、抖音运营、小红书运营、微信运营、快手运营、视频号、公众号、五平台合并运营、跨平台内容日历、选题、爆款拆解、拉片、成功逻辑模型、模型组合、画题、题材库、脚本、封面包装、发布前检查、发布授权、数据复盘、账号体检、平台路由。输出：共享运营内核（含 core/viral-lab 拆解画题引擎）+ platforms/bilibili、platforms/douyin、platforms/xiaohongshu、platforms/weixin、platforms/kuaishou 五个自包含平台模块。
 metadata:
   author: xiaoqi427
 status: draft
@@ -9,9 +9,9 @@ layer: "01-value-loops"
 
 <!-- @author: xiaoqi427 -->
 
-# 全平台内容运营 Cycle（media-ops-cycle）
+# 全平台内容运营 Cycle（media-ops-cycle，五平台）
 
-一个 Owner、四个平台、一个入口。共享的运营内核负责工作项、交接、合规与跨平台复用；每个平台模块自包含自己的知识层、阶段、模板、门禁、脚本与自检，可以单独运行，也可以由本入口统一路由。
+一个 Owner、五个平台、一个入口。共享的运营内核负责工作项、交接、合规与跨平台复用；每个平台模块自包含自己的知识层、阶段、模板、门禁、脚本与自检，可以单独运行，也可以由本入口统一路由。
 
 ## 平台路由
 
@@ -21,6 +21,7 @@ layer: "01-value-loops"
 | 抖音 | `platforms/douyin/SKILL.md` | 竖屏短视频（9:16），可带图文 | 十一阶段 |
 | 小红书 | `platforms/xiaohongshu/SKILL.md` | 图文笔记 / 视频笔记（3:4 为主） | 九阶段 |
 | 微信 | `platforms/weixin/SKILL.md` | 视频号竖屏短视频 + 公众号图文 | 十一阶段（双线） |
+| 快手 | `platforms/kuaishou/SKILL.md` | 竖屏短视频（9:16） | 十一阶段 |
 
 微信的深度方法模块在 `platforms/weixin/references/method-deep/`（00-method-map … 09-cases，6 大主题）；平台规则、发布与合规仍走 `platforms/weixin`。
 
@@ -35,8 +36,8 @@ layer: "01-value-loops"
 | 文件 | 解决什么问题 |
 |---|---|
 | `core/workflow.md` | 统一工作项、状态机、角色交接、阶段映射、Tags First |
-| `core/compliance.md` | 四平台共性合规导读；详细规则库与自动检查见 `core/compliance/` |
-| `core/platform-matrix.md` | 四平台规格、指标、发布与商业化对比，跨平台复用判断 |
+| `core/compliance.md` | 五平台共性合规导读；详细规则库与自动检查见 `core/compliance/` |
+| `core/platform-matrix.md` | 五平台规格、指标、发布与商业化对比，跨平台复用判断 |
 | `core/viral-lab/SKILL.md` | 爆款拆解 → 成功逻辑模型 → 模型组合 → 画题 → 题材库的跨平台共享引擎 |
 | `core/viral-lab/templates/publish-gate.md` | 发布前硬门槛（P0）自查清单：单点、前 3 秒、原生竖屏、封面标题、一手证据、只发一次、24h/72h 3 秒漏斗 |
 | `../ai-director/SKILL.md` | AI 导演与成片自审：Owner 只做最终绿灯；动作喜剧导演、配音表演指导、自动审片评分卡与 3 轮返工闭环 |
@@ -54,7 +55,7 @@ layer: "01-value-loops"
 
 ## 发布前硬门槛（P0，2026-12-17 起）
 
-以下 8 条是四平台通用的发布前硬门槛（来自 2026-12-17 抖音/视频号低表现复盘与 Owner 决策）。任何一条不过先在本地返工，不交 Owner 审片、不发布；逐条打勾用 `core/viral-lab/templates/publish-gate.md`，平台模块可加严不可放宽。
+以下 8 条是五平台通用的发布前硬门槛（来自 2026-12-17 抖音/视频号低表现复盘与 Owner 决策）。任何一条不过先在本地返工，不交 Owner 审片、不发布；逐条打勾用 `core/viral-lab/templates/publish-gate.md`，平台模块可加严不可放宽。
 
 1. **单点选题**：一条只讲一个具体对象 + 一个痛点 + 一个结果；禁止「大全/总纲/全行业盘点」式综述，想讲三个拆成三条。
 2. **前 3 秒给结果**：0–3 秒直接上最终结果、冲突、账单、录屏或前后对比；禁止 logo 片头、寒暄、栏目介绍、抽象铺垫；前 15 秒兑现承诺并出现第一份证据，最迟 10–15 秒给第一个具体结果/工具/步骤。
@@ -97,7 +98,7 @@ layer: "01-value-loops"
 - 硬规则：改动前先建记录写「元数据 + 方案」；执行日志只追加不删改；未验证不写完成；记录不得含密钥、Cookie、Token 或绝对用户路径；每次收尾更新 `LOG.md` 并跑 `../evolution/selftest.py`。
 - Owner 反馈后的每次返工/修正都算一次成长：新建记录并链接原记录（如读音/对位/素材风险修订 → EVO-20261215-04），不能只在聊天里改完不记；细节写进记录，结论同步 bot 记忆。
 
-## 全局红线（四平台一致）
+## 全局红线（五平台一致）
 
 - 发布动作必须 Owner 人工确认：每个平台的 publish 门固定 `manual` + `human:owner`。
 - 不保存账号、口令、Cookie、Token；登录态由 Owner 自己维护。
@@ -116,12 +117,12 @@ layer: "01-value-loops"
 ## 平台模块的独立性
 
 - 每个平台模块都有自己的 `SKILL.md`、`config/`、`references/`、`templates/`、`scripts/`、`tools/`，内部相对链接保持原样。
-- 四个平台各有顶层入口：`bili-ops-cycle`、`douyin-ops-cycle`、`xhs-ops-cycle`、`weixin-ops-cycle`；B站/小红书为兼容跳转，抖音与微信为活动入口，均指向本技能对应模块。
+- 五个平台各有顶层入口：`bili-ops-cycle`、`douyin-ops-cycle`、`xhs-ops-cycle`、`weixin-ops-cycle`、`kuaishou-ops-cycle`；B站/小红书为兼容跳转，抖音、微信与快手为活动入口，均指向本技能对应模块。
 - 新增平台时复制一个平台模块的结构，不改共享内核的既有约定。
 
 ## 自检
 
-- 统一自检：`python3 scripts/selftest.py`，会依次运行根结构、合规模块、viral-lab 拆解画题模块、ai-director 导演审片模块与四个平台模块的自检。
+- 统一自检：`python3 scripts/selftest.py`，会依次运行根结构、合规模块、viral-lab 拆解画题模块、ai-director 导演审片模块与五个平台模块的自检。
 - AI 导演自检：`python3 ../ai-director/scripts/selftest.py`。
 - 进化台账自检：`python3 ../evolution/selftest.py`（在 `media-ops-cycle/` 下运行），检查记录命名、必需段落、索引覆盖与绝对路径门禁。
 - 中立性门禁：`python3 skills/_shared/gates/cycle-neutrality/check.py --root skills/01-value-loops/media/media-ops-cycle`。

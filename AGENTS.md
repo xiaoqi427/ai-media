@@ -63,7 +63,7 @@ Owner 用 GitHub issue 派活：凡是带 `流程:已计划` 标签的 open issu
 2. **领取**：读完整 issue；能做的就 `gh issue edit <n> -R xiaoqi427/ai-media --remove-label '流程:已计划' --add-label '流程:进行中'`，并评论一句「已领取，准备怎么改」。
 3. **动手**：从 main 拉分支 `issue/<n>-<短名>`，只改 issue 涉及的文件；不改无关文件、不顺手格式化。先按上表套技能；合规规则 / 进化记录按下面两节的要求做。
 4. **自检（必跑，三条都要过）**：
-   - `python3 media-ops-cycle/scripts/selftest.py` → 必须 FAIL 0（根自检会依次跑合规、viral-lab、ai-director 与四个平台模块）
+   - `python3 media-ops-cycle/scripts/selftest.py` → 必须 FAIL 0（根自检会依次跑合规、viral-lab、ai-director 与五个平台模块）
    - `python3 media-ops-cycle/tools/audit_leakage.py` → 必须 0 风险
    - `python3 evolution/selftest.py` → 必须 FAIL 0
 5. **提交 PR**：commit 写清改了什么（`fix|feat|docs: ... (issue #<n>)`），push 分支、开 PR，正文写 `Closes #<n>`；不要直推 main，等 Owner 合并。

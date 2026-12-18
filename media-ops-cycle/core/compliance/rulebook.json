@@ -1,15 +1,16 @@
 {
   "module": "media-ops-compliance",
-  "version": "1.0.0",
-  "updated_at": "2026-12-14",
-  "next_review_at": "2026-12-21",
+  "version": "1.1.0",
+  "updated_at": "2026-12-18",
+  "next_review_at": "2026-12-25",
   "review_cadence_days": 7,
   "principle": "不确定时按更严一侧处理；平台发布页提示与本库冲突时，以更严者为准；任何规则变更都留版本记录。",
   "platforms": {
     "bilibili": "B站",
     "douyin": "抖音",
     "xiaohongshu": "小红书",
-    "weixin": "微信（视频号/公众号）"
+    "weixin": "微信（视频号/公众号）",
+    "kuaishou": "快手"
   },
   "scopes": {
     "all": "全部场景",

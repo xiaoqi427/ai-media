@@ -21,8 +21,8 @@ DEFAULT_MODELS = ROOT / "models" / "success-models.json"
 DEFAULT_BENCHMARKS = ROOT / "models" / "benchmarks.json"
 REVIEW_SCHEMA = "viral-postmortem.v1"
 DIAG_SCHEMA = "viral-diagnosis.v1"
-PLATFORMS = ("bilibili", "douyin", "xiaohongshu", "weixin")
-PLATFORM_LABEL = {"bilibili": "B站", "douyin": "抖音", "xiaohongshu": "小红书", "weixin": "视频号"}
+PLATFORMS = ("bilibili", "douyin", "xiaohongshu", "weixin", "kuaishou")
+PLATFORM_LABEL = {"bilibili": "B站", "douyin": "抖音", "xiaohongshu": "小红书", "weixin": "视频号", "kuaishou": "快手"}
 STAGE_ORDER = ("distribution", "packaging", "retention", "engagement", "conversion")
 STAGE_LABEL = {
     "distribution": "分发",

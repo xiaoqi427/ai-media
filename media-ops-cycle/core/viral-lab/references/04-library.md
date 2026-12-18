@@ -22,7 +22,7 @@ candidate ──（选定进制作）──▶ in-production ──（发布）�
 | `id` | `tp-<YYYYMMDD>-<NNN>`，`library add` 自动生成 |
 | `title` | 最终选题标题（≤30 字，带承诺） |
 | `status` | candidate / in-production / published / retired |
-| `platforms` | 适用平台数组（bilibili/douyin/xiaohongshu/weixin） |
+| `platforms` | 适用平台数组（bilibili/douyin/xiaohongshu/weixin/kuaishou） |
 | `archetype` | 题材模型 id（如 `topic.tutorial`），用于统计覆盖 |
 | `pillar` | 内容支柱（如 AI效率工具） |
 | `audience` / `pain` / `promise` | 目标观众 / 痛点 / 承诺 |

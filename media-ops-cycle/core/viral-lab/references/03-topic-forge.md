@@ -6,7 +6,7 @@
 
 | 约束 | 说明 | 来源 |
 |---|---|---|
-| 平台 | bilibili / douyin / xiaohongshu / weixin | 本轮发布计划 |
+| 平台 | bilibili / douyin / xiaohongshu / weixin / kuaishou | 本轮发布计划 |
 | 内容支柱 | 账号的固定栏目方向 | 定位卡 / 平台配置 |
 | 目标观众 | 具体到一类人（不是「所有人」） | 账号定位 |
 | 痛点 | 观众正在经历的具体麻烦 | 拆解 / 评论 / 搜索 |

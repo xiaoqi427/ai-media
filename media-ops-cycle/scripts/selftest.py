@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""media-ops-cycle 统一自检：根结构、平台模块 frontmatter、禁用串，并依次运行合规、viral-lab、ai-director 与四个平台模块自检。
+"""media-ops-cycle 统一自检：根结构、平台模块 frontmatter、禁用串，并依次运行合规、viral-lab、ai-director 与五个平台模块自检。
 
 仅使用 Python 标准库，只读本技能目录，不联网。
 """
@@ -13,12 +13,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ROOT_NAME = "media-ops-cycle"
-PLATFORMS = ["bilibili", "douyin", "xiaohongshu", "weixin"]
+PLATFORMS = ["bilibili", "douyin", "xiaohongshu", "weixin", "kuaishou"]
 PLATFORM_NAMES = {
     "bilibili": "bili-ops-cycle",
     "douyin": "douyin-ops-cycle",
     "xiaohongshu": "xhs-ops-cycle",
     "weixin": "weixin-ops-cycle",
+    "kuaishou": "kuaishou-ops-cycle",
 }
 REQUIRED_FILES = [
     "SKILL.md",

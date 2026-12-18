@@ -27,7 +27,7 @@
   "formula": "你以为{常见做法}，其实{相反结论}。",
   "fit": "存在明确、可证伪的大众误区，且手上有证据能推翻。",
   "risk": "为反而反、无证据会被评论区反噬。",
-  "platforms": ["bilibili", "douyin", "xiaohongshu", "weixin"],
+  "platforms": ["bilibili", "douyin", "xiaohongshu", "weixin", "kuaishou"],
   "confidence": "seed",
   "status": "active",
   "evidence": [],
@@ -58,7 +58,7 @@
 ## 四、新增 / 修改模型
 
 ```text
-python3 scripts/viral_lab.py model-add --id hook.new-slug --dimension hook --name "名称" --definition "定义" --formula "句式" --fit "适用条件" --risk "风险" --platforms "bilibili,douyin,xiaohongshu,weixin"
+python3 scripts/viral_lab.py model-add --id hook.new-slug --dimension hook --name "名称" --definition "定义" --formula "句式" --fit "适用条件" --risk "风险" --platforms "bilibili,douyin,xiaohongshu,weixin,kuaishou"
 ```
 
 - 新模型先以 `seed` 登记，来自 1 条拆解的线索不会直接 validated；走完证据门槛才算数。
