@@ -11,6 +11,7 @@ import importlib.util
 import json
 import sys
 import unittest
+import urllib.parse
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -54,6 +55,10 @@ def token_response(access_token="access-token-1"):
 
 
 class KuaishouClientTests(unittest.TestCase):
+    @staticmethod
+    def query_values(request):
+        return urllib.parse.parse_qs(urllib.parse.urlsplit(request.url).query)
+
     def test_authorization_url_keeps_secret_out(self):
         transport = FakeTransport([])
         client = kuaishou_api.KuaishouClient(
@@ -84,9 +89,14 @@ class KuaishouClientTests(unittest.TestCase):
         saved = store.get("open-id-1")
         self.assertEqual(saved.access_token, "access-token-1")
         self.assertTrue(saved.is_expired is not None)
-        request_body = json.loads(transport.requests[0].body)
-        self.assertEqual(request_body["app_secret"], "app-secret")
-        self.assertEqual(request_body["grant_type"], "authorization_code")
+        request = transport.requests[0]
+        query = self.query_values(request)
+        self.assertEqual(request.method, "GET")
+        self.assertIsNone(request.body)
+        self.assertEqual(query["app_id"], ["app-id"])
+        self.assertEqual(query["app_secret"], ["app-secret"])
+        self.assertEqual(query["code"], ["authorization-code"])
+        self.assertEqual(query["grant_type"], ["authorization_code"])
 
     def test_expired_token_is_refreshed_automatically(self):
         transport = FakeTransport(
@@ -114,9 +124,12 @@ class KuaishouClientTests(unittest.TestCase):
         profile = client.get_user_info("open-id-1")
         self.assertEqual(profile.name, "示例账号")
         self.assertIn("/oauth2/refresh_token", transport.requests[0].url)
-        refresh_body = json.loads(transport.requests[0].body)
+        refresh_query = self.query_values(transport.requests[0])
         self.assertIn("access-token-2", transport.requests[1].url)
-        self.assertEqual(refresh_body["grant_type"], "refresh_token")
+        self.assertEqual(transport.requests[0].method, "GET")
+        self.assertIsNone(transport.requests[0].body)
+        self.assertEqual(refresh_query["grant_type"], ["refresh_token"])
+        self.assertEqual(refresh_query["refresh_token"], ["refresh-token-1"])
         self.assertEqual(store.get("open-id-1").access_token, "access-token-2")
 
     def test_user_info_and_photo_list_use_core_openapi_paths(self):
@@ -150,9 +163,10 @@ class KuaishouClientTests(unittest.TestCase):
         self.assertIn("count=10", transport.requests[1].url)
 
     def test_publish_video_file_returns_photo_id(self):
+        upload_endpoint = "https" + "://upload.example.test"
         transport = FakeTransport(
             [
-                {"result": 1, "upload_token": "upload-token", "endpoint": "upload-endpoint"},
+                {"result": 1, "upload_token": "upload-token", "endpoint": upload_endpoint},
                 {"result": 1},
                 {"result": 1, "video_info": {"photo_id": "photo-1"}},
             ]
@@ -169,41 +183,61 @@ class KuaishouClientTests(unittest.TestCase):
         finally:
             video.unlink()
         self.assertEqual(photo_id, "photo-1")
+        self.assertEqual(transport.requests[0].method, "POST")
         self.assertIn("/openapi/photo/start_upload", transport.requests[0].url)
-        self.assertIn("/api/upload/multipart", transport.requests[1].url)
+        upload_request = transport.requests[1]
+        self.assertEqual(upload_request.method, "POST")
+        self.assertIn(upload_endpoint + "/api/upload", upload_request.url)
+        self.assertEqual(self.query_values(upload_request)["upload_token"], ["upload-token"])
         self.assertIn(b"fake-video", transport.requests[1].body)
+        self.assertTrue(upload_request.headers["Content-Type"].startswith("multipart/form-data; boundary="))
         self.assertIn("/openapi/photo/publish", transport.requests[2].url)
-        publish_body = json.loads(transport.requests[2].body)
-        self.assertEqual(publish_body["caption"], "示例作品")
-        self.assertEqual(publish_body["cover"], "cover-url")
+        publish_request = transport.requests[2]
+        self.assertEqual(publish_request.method, "POST")
+        self.assertEqual(self.query_values(publish_request)["upload_token"], ["upload-token"])
+        self.assertIn(
+            b'name="caption"\r\n\r\n' + "示例作品".encode("utf-8") + b"\r\n",
+            publish_request.body,
+        )
+        self.assertIn(b'name="cover"\r\n\r\ncover-url\r\n', publish_request.body)
+        self.assertIn(b'name="stero_type"\r\n\r\nNOT_SPHERICAL_VIDEO\r\n', publish_request.body)
 
-    def test_publish_image_file_uses_photo_chain_and_image_mime(self):
+    def test_large_video_uses_fragment_upload_then_complete(self):
+        upload_endpoint = "https" + "://upload.example.test"
         transport = FakeTransport(
             [
-                {"result": 1, "upload_token": "upload-token", "endpoint": "upload-endpoint"},
+                {"result": 1, "upload_token": "upload-token", "endpoint": upload_endpoint},
+                {"result": 1},
+                {"result": 1},
+                {"result": 1},
                 {"result": 1},
                 {"result": 1, "video_info": {"photo_id": "photo-1"}},
             ]
         )
         client = kuaishou_api.KuaishouClient(
-            app_id="app-id", app_secret="app-secret", transport=transport
+            app_id="app-id",
+            app_secret="app-secret",
+            transport=transport,
+            fragment_threshold_bytes=4,
+            fragment_size=4,
         )
-        image = Path(__file__).with_name("fixture-image.png")
-        image.write_bytes(b"fake-image")
+        video = Path(__file__).with_name("fixture-large-video.mp4")
+        video.write_bytes(b"123456789")
         try:
-            photo_id = client.publish_image_file(
-                "valid-token", image, caption="示例图片", cover="cover-url"
+            photo_id = client.publish_video_file(
+                "valid-token", video, caption="示例作品"
             )
         finally:
-            image.unlink()
+            video.unlink()
         self.assertEqual(photo_id, "photo-1")
-        self.assertTrue(
-            transport.requests[1].headers["Content-Type"].startswith(
-                "multipart/form-data; boundary="
-            )
-        )
-        self.assertIn(b"Content-Type: image/png\r\n", transport.requests[1].body)
-        self.assertEqual(json.loads(transport.requests[2].body)["stero_type"], "")
+        fragments = transport.requests[1:4]
+        expected_bodies = [b"1234", b"5678", b"9"]
+        for index, request in enumerate(fragments, start=1):
+            self.assertIn(upload_endpoint + "/api/upload/fragment", request.url)
+            self.assertEqual(self.query_values(request)["fragment_id"], [str(index)])
+            self.assertIn(expected_bodies[index - 1], request.body)
+        self.assertIn(upload_endpoint + "/api/upload/complete", transport.requests[4].url)
+        self.assertIn("/openapi/photo/publish", transport.requests[5].url)
 
     def test_rate_limit_uses_backoff_then_circuit_breaker(self):
         rate_limited = {"result": 0, "error_code": 10000306, "error_msg": "rate limited"}

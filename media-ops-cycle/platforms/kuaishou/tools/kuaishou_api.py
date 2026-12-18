@@ -269,7 +269,7 @@ class KuaishouClient:
         cover: str = "",
         stereo_type: str = "NOT_SPHERICAL_VIDEO",
     ) -> str:
-        return self._publish_photo_file(
+        return self._publish_video_file(
             access_token_or_open_id,
             video_path,
             caption=caption,
@@ -363,17 +363,40 @@ class KuaishouClient:
             token = self.refresh_access_token(token.open_id)
         return token.access_token
 
-    def _multipart_body(self, path: Path) -> tuple[bytes, str]:
+    def _multipart_body(
+        self,
+        *,
+        fields: Mapping[str, str],
+        file_path: Path | None = None,
+        file_name: str = "",
+        file_bytes: bytes | None = None,
+    ) -> tuple[bytes, str]:
         boundary = "----KuaishouBoundary" + uuid.uuid4().hex
-        filename = path.name.replace('"', "")
-        file_type = IMAGE_MIME_TYPES.get(path.suffix.lower(), "application/octet-stream")
-        headers = (
-            f"--{boundary}\r\n"
-            f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'
-            f"Content-Type: {file_type}\r\n\r\n"
-        ).encode("utf-8")
-        footer = f"\r\n--{boundary}--\r\n".encode("utf-8")
-        body = headers + path.read_bytes() + footer
+        chunks: list[bytes] = []
+        for name, value in fields.items():
+            chunks.append(
+                (
+                    f"--{boundary}\r\n"
+                    f'Content-Disposition: form-data; name="{name}"\r\n\r\n'
+                    f"{value}\r\n"
+                ).encode("utf-8")
+            )
+        if file_path is not None:
+            file_name = file_path.name
+            file_bytes = file_path.read_bytes()
+        if file_bytes is not None:
+            safe_name = file_name.replace('"', "") or "upload.bin"
+            chunks.append(
+                (
+                    f"--{boundary}\r\n"
+                    f'Content-Disposition: form-data; name="file"; filename="{safe_name}"\r\n'
+                    "Content-Type: application/octet-stream\r\n\r\n"
+                ).encode("utf-8")
+            )
+            chunks.append(file_bytes)
+            chunks.append(b"\r\n")
+        chunks.append(f"--{boundary}--\r\n".encode("utf-8"))
+        body = b"".join(chunks)
         return body, f"multipart/form-data; boundary={boundary}"
 
     def _request_json(
@@ -391,7 +414,10 @@ class KuaishouClient:
             self._circuit_failures = 0
 
         query = urllib.parse.urlencode(params or {})
-        url = BASE_URL + endpoint + (("?" + query) if query else "")
+        if endpoint.startswith("https" + "://"):
+            url = endpoint + (("?" + query) if query else "")
+        else:
+            url = BASE_URL + endpoint + (("?" + query) if query else "")
         request_body: bytes | None
         request_headers = dict(headers or {})
         if isinstance(body, Mapping):
@@ -407,7 +433,7 @@ class KuaishouClient:
                 response = json.loads(raw.decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError) as exc:
                 self._record_failure()
-                raise KuaishouAPIError(endpoint, -1, "invalid JSON response") from exc
+                raise KuaishouAPIError(endpoint, -1) from exc
             result = response.get("result", 1)
             error_code = int(response.get("error_code", 0) or 0)
             if result == 1:

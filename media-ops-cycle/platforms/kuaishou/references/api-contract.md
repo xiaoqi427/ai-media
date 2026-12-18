@@ -12,8 +12,8 @@
 | 公开信息 | `GET /openapi/user_info` | 返回昵称、头像、城市、粉丝与关注数 |
 | 作品列表 | `GET /openapi/photo/list` | 返回 `photo_id`、标题、封面、播放地址、时间与互动数 |
 | 初始化上传 | `POST /openapi/photo/start_upload` | 返回 `upload_token` |
-| 上传媒体 | `POST /api/upload/multipart` | 使用 `upload_token` 与 multipart 表单；图片按扩展名设置 MIME |
-| 发布媒体 | `POST /openapi/photo/publish` | 返回 `video_info.photo_id`，视频与图片共用公开 `photo` 链路 |
+| 上传媒体 | `POST <endpoint>/api/upload` | 使用 `upload_token` 与 multipart 表单；大文件走分片与 complete |
+| 发布媒体 | `POST /openapi/photo/publish` | 返回 `video_info.photo_id` |
 
 ## 服务端配置
 
@@ -31,4 +31,4 @@ export KUAISHOU_APP_SECRET="你的应用 Secret"
 - API 错误只包含端点与错误码，不透出平台响应正文，避免间接泄漏敏感值。
 - 上传与发布必须由服务端持有凭据；客户端只接收业务结果与 `photo_id`。
 - 发布成功后先用作品列表回读核对，再向 Owner 报告，不把 HTTP 成功直接等同公开成功。
-- 图片发布支持 `.jpg`、`.jpeg`、`.png`、`.webp`；不支持扩展名应在上传前拒绝，不猜测 MIME。
+- 上传端点来自 `start_upload` 响应；不要硬编码上传域名。

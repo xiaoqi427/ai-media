@@ -21,7 +21,7 @@ layer: "01-value-loops"
 
 - 授权：生成 OAuth2 授权链接，用回调 `code` 换取 `access_token`、`refresh_token`、`open_id`，并通过服务端 Token Store 记录授权状态。
 - 刷新：访问受保护接口前检查过期时间，必要时自动用 `refresh_token` 换新令牌并回写 Token Store。
-- 发布：视频与图片都完成 `start_upload → multipart upload → publish`，返回 `photo_id`；图片支持 JPG / JPEG / PNG / WebP，并按文件类型设置 multipart MIME；发布动作仍必须过 Owner 人工门禁。
+- 发布：完成 `start_upload → upload → publish`，返回 `photo_id`；大文件按分片上传后合并；发布动作仍必须过 Owner 人工门禁。
 - 数据：读取昵称、头像等公开信息，以及作品列表的 `photo_id`、标题、封面、播放地址、创建时间和互动计数。
 - 稳定性：错误码 10000306 使用 0.5s / 1s / 2s 指数退避；连续 3 次失败后熔断 60 秒。
 
