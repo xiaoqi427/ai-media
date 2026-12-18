@@ -1,0 +1,67 @@
+name: issue-area-labeler
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  issues: write
+
+concurrency:
+  group: issue-area-labeler-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const managed = new Map([
+              ['核心框架', '分类:核心框架'],
+              ['viral-lab', '分类:viral-lab'],
+              ['ai导演', '分类:AI导演'],
+              ['进化台账', '分类:进化台账'],
+              ['平台-b站', '分类:平台-B站'],
+              ['平台-抖音', '分类:平台-抖音'],
+              ['平台-小红书', '分类:平台-小红书'],
+              ['平台-微信', '分类:平台-微信'],
+              ['脚本工具', '分类:脚本工具'],
+              ['模板', '分类:模板'],
+              ['脱敏', '分类:脱敏'],
+              ['仓库文档', '分类:仓库文档'],
+              ['新增技能', '分类:新增技能'],
+            ]);
+
+            function parseArea(body) {
+              const lines = String(body || '').replace(/\r\n/g, '\n').split('\n');
+              const start = lines.findIndex((line) => /^###\s+涉及模块\s*$/.test(line.trim()));
+              if (start === -1) return null;
+              for (let i = start + 1; i < lines.length; i += 1) {
+                const line = lines[i].trim();
+                if (/^###\s+/.test(line)) break;
+                if (!line) continue;
+                if (/^_No response_$/i.test(line)) return '';
+                return line.replace(/^[-*]\s*/, '').trim();
+              }
+              return '';
+            }
+
+            const area = parseArea(context.payload.issue.body);
+            if (!area) return;
+            const target = managed.get(area.toLowerCase());
+            if (!target) return;
+
+            const current = (context.payload.issue.labels || []).map((label) =>
+              typeof label === 'string' ? label : label.name
+            );
+            if (current.includes(target)) return;
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              labels: [target],
+            });
+            core.info(`Applied ${target} from area "${area}"`);

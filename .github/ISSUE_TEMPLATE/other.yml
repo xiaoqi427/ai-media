@@ -1,0 +1,16 @@
+name: Other
+description: 其他问题、疑问或不属于 Bug / Feature 的事项
+title: '[Other]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        用这个表单提交其他问题或疑问；不要贴 token、cookie 或私有数据。如需 AI 领取处理，请 Owner 手动加上「流程:已计划」标签。
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 详情
+      description: 写清你的问题、背景与期望的下一步。
+    validations:
+      required: true
