@@ -1,0 +1,70 @@
+name: Feature request
+description: 给技能、脚本、模板、流程或仓库文档提改进建议
+title: '[Feature]: '
+labels:
+  - enhancement
+  - 流程:已计划
+body:
+  - type: markdown
+    attributes:
+      value: |
+        用这个表单提出改进建议。先说明遇到的使用场景或问题，再写建议方案；不要贴 token、cookie 或私有数据。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及模块
+      description: 选一个最接近的模块，提交后会自动加上对应的 分类:xx 标签。
+      options:
+        - 核心框架
+        - viral-lab
+        - AI导演
+        - 进化台账
+        - 平台-B站
+        - 平台-抖音
+        - 平台-小红书
+        - 平台-微信
+        - 脚本工具
+        - 模板
+        - 脱敏
+        - 仓库文档
+        - 新增技能
+        - 不确定
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题或使用场景
+      description: 现在遇到了什么问题、影响谁、为什么现有做法不够用。
+      placeholder: |
+        现在的情况：
+        ...
+
+        痛点 / 影响：
+        ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 你希望改成什么样；如果有具体的文件、流程或交互方案更好。
+      placeholder: |
+        希望怎么做：
+        ...
+
+        验收时可以怎么确认：
+        ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案或补充
+      description: 考虑过的其他做法、相关 issue / 截图 / 参考链接；没有可以留空。
+    validations:
+      required: false

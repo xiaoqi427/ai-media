@@ -4,7 +4,7 @@
     "name": "流程:已计划",
     "orca": "planned",
     "color": "0E8A16",
-    "description": "已就绪，AI 可领取（Owner 新建 issue 时模板自带；Orca 状态：已计划 planned）"
+    "description": "已就绪，AI 可领取（Bug / Feature 表单自带；Other 需 Owner 手动加；Orca 状态：已计划 planned）"
   },
   {
     "group": "流程",
@@ -117,12 +117,66 @@
     "group": "分类",
     "name": "分类:仓库文档",
     "color": "6E7781",
-    "description": "仓库根 README.md、AGENTS.md、.github/"
+    "description": "仓库根 README.md、AGENTS.md、CONTRIBUTING.md、.github/"
   },
   {
     "group": "分类",
     "name": "分类:新增技能",
     "color": "8957E5",
     "description": "往 ai-media 加新的技能 / 模块"
+  },
+  {
+    "group": "类型",
+    "name": "bug",
+    "color": "D73A4A",
+    "description": "问题：某处不工作或不符合预期（Bug report 表单自带）"
+  },
+  {
+    "group": "类型",
+    "name": "enhancement",
+    "color": "A2EEEF",
+    "description": "新功能或改进建议（Feature request 表单自带）"
+  },
+  {
+    "group": "类型",
+    "name": "documentation",
+    "color": "0075CA",
+    "description": "文档补充或修正"
+  },
+  {
+    "group": "类型",
+    "name": "question",
+    "color": "D876E3",
+    "description": "需要进一步信息或疑问"
+  },
+  {
+    "group": "类型",
+    "name": "duplicate",
+    "color": "CFD3D7",
+    "description": "重复 issue / PR"
+  },
+  {
+    "group": "类型",
+    "name": "invalid",
+    "color": "E4E669",
+    "description": "不成立或信息不足"
+  },
+  {
+    "group": "类型",
+    "name": "wontfix",
+    "color": "FFFFFF",
+    "description": "不会处理"
+  },
+  {
+    "group": "类型",
+    "name": "good first issue",
+    "color": "7057FF",
+    "description": "适合首次贡献者的入门任务"
+  },
+  {
+    "group": "类型",
+    "name": "help wanted",
+    "color": "008672",
+    "description": "需要额外协助"
   }
 ]

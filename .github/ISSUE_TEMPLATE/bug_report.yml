@@ -1,0 +1,80 @@
+name: Bug report
+description: 报告 media-ops-cycle / ai-director / evolution / 仓库文档或脚本的问题
+title: '[Bug]: '
+labels:
+  - bug
+  - 流程:已计划
+body:
+  - type: markdown
+    attributes:
+      value: |
+        用这个表单报告问题（技能规则、脚本、模板、自检、文档等）。请写清复现步骤与期望结果；不要贴 token、cookie 或任何私有数据。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及模块
+      description: 选一个最接近的模块，提交后会自动加上对应的 分类:xx 标签。
+      options:
+        - 核心框架
+        - viral-lab
+        - AI导演
+        - 进化台账
+        - 平台-B站
+        - 平台-抖音
+        - 平台-小红书
+        - 平台-微信
+        - 脚本工具
+        - 模板
+        - 脱敏
+        - 仓库文档
+        - 新增技能
+        - 不确定
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 如果是脚本或自检问题，选你运行时的系统；纯文档问题选「不涉及运行环境」。
+      options:
+        - macOS
+        - Linux
+        - Windows
+        - 其他
+        - 不涉及运行环境
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交
+      description: 出问题时仓库的 commit SHA 或最近一次正常的时间；不知道可以留空。
+      placeholder: 例如 main @ abc1234
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 问题详情
+      description: 简述问题、如何复现、实际发生了什么、期望是什么，以及相关文件 / 命令 / 报错。
+      placeholder: |
+        简短总结：
+        ...
+
+        实际发生：
+        ...
+
+        如何复现：
+        1. ...
+        2. ...
+
+        期望结果：
+        ...
+
+        其它线索（日志、截图等）：
+    validations:
+      required: true
