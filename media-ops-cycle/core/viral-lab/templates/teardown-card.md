@@ -1,7 +1,7 @@
 # 视频拆解卡 · <标题>
 
 - 拆解编号：td-YYYYMMDD-NNN
-- 平台：<bilibili | douyin | xiaohongshu | weixin | other>
+- 平台：<bilibili | douyin | xiaohongshu | weixin | kuaishou | other>
 - 参考：<bvid / 作品id / 本地文件名>
 - 创作者：<creator>
 - 发布时间：<YYYY-MM-DD>

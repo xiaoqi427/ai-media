@@ -25,7 +25,7 @@ DEFAULT_MODELS = ROOT / "models" / "success-models.json"
 DEFAULT_LIBRARY = ROOT / "library" / "topics.json"
 
 DIMENSIONS = ("hook", "structure", "emotion", "topic", "package", "interaction", "craft")
-PLATFORMS = ("bilibili", "douyin", "xiaohongshu", "weixin")
+PLATFORMS = ("bilibili", "douyin", "xiaohongshu", "weixin", "kuaishou")
 MODELS_SCHEMA = "viral-models.v1"
 TEARDOWN_SCHEMA = "viral-teardown.v1"
 BRIEF_SCHEMA = "viral-topic-brief.v1"

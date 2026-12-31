@@ -1,0 +1,17 @@
+roles:
+  - id: content-planner
+    title: 内容规划
+  - id: script-writer
+    title: 脚本
+  - id: packager
+    title: 包装
+  - id: producer
+    title: 制作
+  - id: qa-inspector
+    title: 质检
+  - id: compliance-checker
+    title: 合规
+  - id: publisher
+    title: 发布执行
+  - id: owner
+    title: Owner

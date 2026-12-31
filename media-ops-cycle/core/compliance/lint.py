@@ -280,7 +280,7 @@ def main(argv=None):
     parser.add_argument("--text", help="直接检查一段文本")
     parser.add_argument("--file", action="append", default=[], help="检查文件；可重复")
     parser.add_argument("--quotes", action="store_true", help="从文件中提取 markdown 引用块，每条候选单独检查")
-    parser.add_argument("--platform", choices=["bilibili", "douyin", "xiaohongshu", "weixin"], help="目标平台；省略则检查所有平台规则")
+    parser.add_argument("--platform", choices=["bilibili", "douyin", "xiaohongshu", "weixin", "kuaishou"], help="目标平台；省略则检查所有平台规则")
     parser.add_argument("--scope", choices=["content", "comment", "profile", "commerce"], help="目标场景；省略则检查全部范围")
     parser.add_argument("--strict", action="store_true", help="把 warn 也视为失败")
     parser.add_argument("--json", action="store_true", help="输出 JSON")

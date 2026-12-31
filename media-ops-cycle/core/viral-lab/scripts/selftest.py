@@ -687,7 +687,7 @@ def test_diagnose(models_doc):
     del no_views["platforms"]["douyin"]["views"]
     check("validate rejects missing views", bool(dg.validate_review(no_views)))
     unknown = json.loads(json.dumps(tpl))
-    unknown["platforms"]["kuaishou"] = {"views": 1}
+    unknown["platforms"]["unknown-platform"] = {"views": 1}
     check("validate rejects unknown platform", any("未知平台" in e for e in dg.validate_review(unknown)))
     bad_pct = json.loads(json.dumps(tpl))
     bad_pct["platforms"]["douyin"]["cover_ctr"] = 180

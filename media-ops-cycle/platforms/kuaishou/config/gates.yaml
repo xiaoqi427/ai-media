@@ -1,0 +1,11 @@
+gates:
+  format:
+    mode: auto
+  compliance:
+    mode: auto
+  promotion:
+    mode: manual
+    assignee: human:owner
+  publish:
+    mode: manual
+    assignee: human:owner

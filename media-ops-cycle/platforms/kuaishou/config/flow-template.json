@@ -1,0 +1,16 @@
+{
+  "platform": "kuaishou",
+  "stages": [
+    "positioning",
+    "trend-scan",
+    "topic",
+    "script",
+    "packaging",
+    "produce",
+    "qa",
+    "compliance",
+    "publish-gate",
+    "publish",
+    "retro"
+  ]
+}

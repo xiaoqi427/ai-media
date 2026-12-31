@@ -27,7 +27,7 @@ REQUIRED_RULE = [
     "patterns", "bad_examples", "safe_examples", "basis", "verified_at", "review_by",
 ]
 VALID_SEVERITIES = {"block", "warn", "manual"}
-VALID_PLATFORMS = {"all", "bilibili", "douyin", "xiaohongshu", "weixin"}
+VALID_PLATFORMS = {"all", "bilibili", "douyin", "xiaohongshu", "weixin", "kuaishou"}
 VALID_SCOPES = {"all", "content", "comment", "profile", "commerce"}
 
 failures = []
